@@ -1,0 +1,8 @@
+RewriteEngine on
+
+RewriteCond %{rEQUEST_FILNAME} !-d
+RewriteCond %{rEQUEST_FILNAME} !-f
+RewriteRule ^([^\.]+)$ $1.php 
+
+RewriteCond %{rEQUEST_FILNAME}\.html -f
+RewriteRule ^(.*)$ $1.html

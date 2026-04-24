@@ -183,7 +183,7 @@ main {
 /* Banner Principal */
 .banner {
     width: 100%;
-    background-image: url('../images/IMG_6536.webp');
+    background-image: url('../images/nube.webp');
     background-position: center;
     background-size: cover;
     margin: 0 auto;
@@ -393,12 +393,17 @@ main {
 
 
 .parallax--inicio {
-    background-image: url('../images/25.jpg');
+    background-image: url('../images/salto.webp');
 }
 
 .parallax--mitad {
-    background-image: url('../images/26.jpg');
+    background-image: url('../images/archipielago.jpg');
 }
+
+.parallax--medio {
+    background-image: url('../images/riolancha.webp');
+}
+
 
 .parallax--final {
     background-image: url('../images/merida.jpg');
@@ -563,20 +568,20 @@ strong {
 /* Galeria de destinos */
 /* Atardecer en el Salto Ángel, Delta del Orinoco, Parque Nacional Canaima y Roraima  */
 .galeria__item:nth-child(1) .galeria__imagen {
-    background-image: url('../images/8.webp');
+    background-image: url('../images/palmeras.webp');
 }
 
 .galeria__item:nth-child(2) .galeria__imagen {
-    background-image: url('../images/9.webp');
+    background-image: url('../images/rio.webp');
 }
 
 
 .galeria__item:nth-child(3) .galeria__imagen {
-    background-image: url('../images/10.webp');
+    background-image: url('../images/helicoptero.webp');
 }
 
 .galeria__item:nth-child(4) .galeria__imagen {
-    background-image: url('../images/12.webp');
+    background-image: url('../images/orilla.webp');
 }
 
 /* Galeria de excursiones */
@@ -594,7 +599,7 @@ strong {
 }
 
 .destinos__galeria:nth-child(4) .galeria__imagen {
-    background-image: url('../images/cayo5.webp');
+    background-image: url('../images/cayo.webp');
 }
 
 /* Efecto Hover para las imágenes */
@@ -838,7 +843,7 @@ strong {
 /* PÁGINA SOBRE NOSOTROS */
 /* Container banner */
 .banner__about {
-    background-image: url('../images/6517.webp');
+    background-image: url('../images/azul.webp');
     /* Imagen de fondo para el banner */
     width: 100%;
     background-position: center;
@@ -906,17 +911,17 @@ strong {
 
 /* Celda 1: La Iguana */
 .about__grid-item:nth-child(1) .about__image {
-    background-image: url('../images/28.jpg');
+    background-image: url('../images/iguana.jpg');
 }
 
 /* Celda 4: El Cocodrilo 1 */
 .about__grid-item:nth-child(4) .about__image {
-    background-image: url('../images/7.jpg');
+    background-image: url('../images/cocodrilo.jpg');
 }
 
 /* Celda 5: El Mono 2 */
 .about__grid-item:nth-child(5) .about__image {
-    background-image: url('../images/31.jpg');
+    background-image: url('../images/monoaraña.jpg');
 }
 
 /* Efecto Hover para las imágenes */
@@ -1023,7 +1028,7 @@ strong {
 /* PÁGINAS DESTINOS*/
 /* Banner reserva */
 .banner__destinos {
-    background-image: url(../images/IMG_6515.webp);
+    background-image: url('../images/aerea.webp');
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
@@ -1246,7 +1251,7 @@ img {
 /* PÁGINAS RESERVAS, LOGIN, REGISTRO Y CONTACTO */
 /* Banner reserva */
 .banner__reservas {
-    background-image: url('../images/6520.webp');
+    background-image: url('../images/llaneros.webp');
     width: 100%;
     background-position: center;
     background-size: cover;
@@ -1257,7 +1262,7 @@ img {
 
 /* Banner Login */
 .banner__login {
-    background-image: url('../images/6521.webp');
+    background-image: url('../images/riolancha.webp');
     width: 100%;
     background-position: center;
     background-size: cover;
@@ -1268,7 +1273,7 @@ img {
 
 /* Banner Registro */
 .banner__signup {
-    background-image: url('../images/6531.webp');
+    background-image: url('../images/chica.webp');
     width: 100%;
     background-position: center;
     background-size: cover;
@@ -1278,7 +1283,7 @@ img {
 
 /* Banner Contacto */
 .banner__contact {
-    background-image: url('../images/6527.webp');
+    background-image: url('../images/rioverde.webp');
     width: 100%;
     background-position: center;
     background-size: cover;
@@ -1702,6 +1707,49 @@ img {
     padding: 10px 0;
 }
 
+
+
+.error404 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 80vh;
+    text-align: center;
+    gap: 20px;
+}
+
+.error404__titulo {
+    font-family: "BeVietnampro-bold", serif;
+    font-size: 3rem;
+    color: var(--color-secundario);
+}
+
+.error404__mensaje {
+    font-family: "Myriad Pro-regular", serif;
+    font-size: 1.25rem;
+    color: var(--color-negro);
+}
+
+.error404__enlace {
+     padding: 10px 25px;
+    font-family: "BeVietnampro-bold", sans-serif;
+    background-color: var(--color-secundario);
+    color: var(--color-primario);
+    font-size: 1.25rem;
+    font-weight: 400;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.error404__enlace:hover {
+    background-color: var(--color-terciario);
+    transform: scale(1.05);
+    font-weight: bold;
+}
 
 /* responsives */
 /* Media Query para distintas pantallas del CSS*/

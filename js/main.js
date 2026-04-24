@@ -40,7 +40,7 @@ if (boxes.length > 0) {
   });
 
   // Observa cada elemento para detectar cuando entra en el viewport
-  boxes.forEach(box => observerTexto.observe(box)); 
+  boxes.forEach(box => observerTexto.observe(box));
 }
 
 // Animación que hace que salga una linea y cresca desde la mitad de la pantalla en la seccion de destinos, destacados y excursiones
