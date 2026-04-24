@@ -1,0 +1,194 @@
+<!-- 
+En este codigo HTML se muestra la estructura de la pagina 
+cuenta con una estructura: 
+- Header (logo, menu de navegacion y boton de inicio de sesion)
+- Banner principal con titulo, descripcion y boton de llamada a la accion
+- Formulario de inicio de sesion
+- Pie de pagina 
+-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Latitud 10</title>
+    <link rel='icon' type='image/x-icon' href='images/isotipolatitud.svg'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' href='css/main.css'>
+    <script src='js/main.js' defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <!-- Seccion del logo y header de la pagina, con el menu de navegacion y el boton de inicio de sesion -->
+        <div class="header__logo">
+            <img src="images/logo.png" alt="Latitud 10" class="header__logo-img">
+        </div>
+        <!-- menu hamburguesa -->
+        <nav class="header__nav menu">
+            <input type="checkbox" id="menu-toggle" class="menu__checkbox">
+            <label for="menu-toggle" class="menu__btn">
+                <span class="menu__icon"></span>
+            </label>
+
+            <ul class="menu__list">
+                <li class="menu__item"><a class="menu__link menu__link--active" href='index.html'>INICIO</a></li>
+                <li class="menu__item"><a class="menu__link" href='nosotros.html'>NOSOTROS</a></li>
+                <li class="menu__item"><a class="menu__link" href='destinos.html'>DESTINOS</a></li>
+                <li class="menu__item"><a class="menu__link" href='reservas.html'>RESERVAS</a></li>
+                <li class="menu__item"><a class="menu__link" href='contacto.html'>CONTACTO</a></li>
+                <li class="menu__item">
+
+                    <!-- boton de llamada a la accion para iniciar sesion con un mejor estilo visual a la pagina con CSS -->
+                    <a class="menu__link menu__link--button" href="login.html">INICIAR SESIÓN</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!--  banner de la pagina de reservas que asu vez es publicidad para atrer a otros destinos a los vitantes
+        - Efecto de aparecer letras como si fuera una maquina de escribir -->
+        <div class="banner__login">
+            <div class="banner__filter">
+                <div class="banner__container">
+                    <div class="banner__content">
+                        <h1 class="banner__title">EL Delta del Orinoco</h1>
+                        <p class="banner__description">Aventura salvaje en el corazón de la naturaleza venezolana.</p>
+                        <a href="destinos.html" class="banner__button">Ver más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de inicio de sesion  
+         - Campos de entrada para el nombre de usuario y contraseña con validación
+         - Botón de inicio de sesión
+         - Enlace para recuperar contraseña
+         - Enlace para registrarse
+         -->
+
+        <div class="login">
+            <h2 class="login__title">Inicio de sesión</h2>
+            <form class="form form--login" action="#" id="form__login" method="#"
+                enctype="application/x-www-form-urlencoded">
+                <!-- Agrupa los campos del formulario -->
+                <fieldset class="form__fieldset">
+                    <!-- Título del campo con borde -->
+                    <legend class="form__legend">Ingresa tus Datos</legend>
+
+                    <div class="form__group">
+                        <label class="form__label" for="nombre_de_usuario_login">Nombre de usuario</label>
+                        <input class="form__input" type="text" id="nombre_de_usuario_login"
+                            name="nombre_de_usuario_login" required placeholder="Ejemp:monkey_" pattern="[A-Za-z]+">
+                    </div>
+                    <!-- Atributo For para asociar la etiqueta con el campo de contraseña y el atributo
+                        - Required para indicar que el campo es obligatorio
+                        - Type password para especificar el tipo de campo 
+                        - Pattern para validar el formato de la contraseña -->
+                    <div class="form__group">
+                        <label class="form__label" for="contraseña_login">Contraseña</label>
+                        <input class="form__input" type="password" id="contraseña_login" name="contraseña_login"
+                            required placeholder="Mínimo 8 caracteres" pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                            minlength="8">
+                    </div>
+                    <!-- Enlace para recuperar contraseña -->
+                    <div class="form__group">
+                        <a class="form__link" href="#">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <button class="form__button" type="submit">Iniciar sesión</button>
+                    <!-- Enlace para registrarse -->
+                    <div class="form__group">
+                        <a class="form__link" href="registro.html">¿No tienes cuenta? Regístrate aquí</a>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </main>
+    
+    <!-- 
+    Pie de pagina 
+    - Enlaces de interes pagina para el usario
+    - Iconos  SVG de redes sociales
+    - Enlaces a las respectivas paginas de cada red social
+    -->
+    <footer class="footer">
+
+        <div class="footer__container">
+            <div class="footer__section">
+                <!-- Enlaces de insteres de la pagina -->
+                <span class="footer__title">Latitud 10</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="nosotros.html" class="footer__link">Nosotros</a></li>
+                    <li class="footer__item"><a href="destinos.html" class="footer__link">Destinos</a></li>
+                    <li class="footer__item"><a href="contacto.html" class="footer__link">Contacto</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer__section">
+                <span class="footer__title">Enlaces de interés</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="login.html" class="footer__link">Cuenta</a></li>
+                    <li class="footer__item"><a href="registro.html" class="footer__link">Registrate</a></li>
+                    <li class="footer__item"><a href="reservas.html" class="footer__link">Reservas</a></li>
+                </ul>
+
+            </div>
+            <!-- seccion de Iconos de redes sociales con enlaces a las respectivas paginas de cada red social -->
+
+            <div class="footer__section">
+
+                <span class="footer__title">Síguenos</span>
+
+                <ul class="footer__list--social">
+                    <li class="footer__item">
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener"
+                            aria-label="Enlace a Instagram" class="footer__link">
+                            <img src="images/InstagramLogo.svg" alt="Icono de Instagram" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://www.facebook.com/?locale=es_ES" target="_blank" rel="noopener"
+                            aria-label="Enlace a Facebook" class="footer__link">
+                            <img src="images/FacebookLogo.svg" alt="Icono de Facebook" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Enlace a Twitter"
+                            class="footer__link">
+                            <img src="images/XLogo.svg" alt="Icono de Twitter" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+
+                        <a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="Enlace a TikTok"
+                            class="footer__link">
+                            <img src="images/TiktokLogo.svg" alt="Icono de TikTok" class="footer__icon">
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="footer__bottom">
+
+            <p class="footer__copyright">Copyright © 2026 Latitud 10. Todos los derechos reservados.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

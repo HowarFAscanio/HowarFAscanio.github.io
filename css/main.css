@@ -1,0 +1,2306 @@
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "BeVietnampro-light";
+    font-weight: 400;
+    font-style: normal;
+    src: url(../fonts/BeVietnamPro-Regular.ttf) format("truetype");
+}
+
+@font-face {
+    font-family: "BeVietnampro-regular";
+    font-weight: 500;
+    font-style: normal;
+    src: url(../fonts/BeVietnamPro-Medium.ttf) format("truetype");
+}
+
+@font-face {
+    font-family: "BeVietnampro-bold";
+    font-weight: 700;
+    font-style: normal;
+    src: url(../fonts/BeVietnamPro-Bold.ttf) format("truetype");
+}
+
+@font-face {
+    font-family: "Myriad Pro-light";
+    font-weight: 400;
+    font-style: normal;
+    src: url(../fonts/Myriad\ Pro\ Regular.ttf) format("truetype");
+}
+
+@font-face {
+    font-family: "Myriad Pro-bold";
+    font-weight: 700;
+    font-style: normal;
+    src: url(../fonts/Myriad\ Pro\ Bold.ttf) format("truetype");
+}
+
+/* #96c2e4 azul ; #007559 verde ; #dcc5aa beige ; #ffffff blanco ; #d1d1d1 gris claro */
+:root {
+    --color-primario: #fefefe;
+    --color-secundario: #007559;
+    --color-terciario: #48acf8;
+    --color-acento: #dcc5aa;
+    --color-acentos: #3f3e2f;
+    --color-fondo: #d1d1d1;
+    --color-negro: #2f2f2f;
+    --texto-width: clamp(90%, 800px, 95%);
+    --tw-shadow-color: var(--color-terciario);
+}
+
+html {
+    scroll-behavior: smooth;
+    /* da un movimiento suave al haces scroll lo aplico en las anclas de id en los textos */
+}
+
+body {
+    font-family: "BeVietnampro", "Myriad Pro";
+    overflow-x: hidden;
+    /*ayuda a evitar scroll horizontal */
+}
+
+/* Header */
+.header {
+    width: 100%;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    /* este ayuda que esta mas arriba de otra seccion de la pagina */
+    animation: changeBackground linear forwards;
+    background-color: black;
+    font-family: "BeVietnampro-bold", serif;
+}
+
+.header__logo-img {
+    width: 120px;
+    height: auto;
+    display: block;
+}
+
+/* Menu */
+.menu__list {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.menu__link {
+    text-decoration: none;
+    color: var(--color-primario);
+    font-family: "BeVietnampro-regular", sans-serif;
+
+
+}
+
+.menu__link:hover {
+    font-weight: bolder;
+    /* peso de la fuente */
+    font-size: 1.05rem;
+    /* tamaño de la fuente */
+    transition: 0.3s ease;
+    /* transición suave para el cambio de tamaño y peso */
+}
+
+/* Botón de Iniciar Sesión */
+.menu__link--button {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: var(--color-secundario);
+    color: var(--color-primario);
+    text-decoration: none;
+    border-radius: 50px;
+    font-family: "BeVietnampro-bold", sans-serif;
+    cursor: pointer;
+}
+
+.menu__link--button:hover {
+    transform: scale(1.1);
+    /* Aumenta el tamaño del botón al pasar el mouse */
+    font-weight: bolder;
+    /* peso de la fuente */
+    background-color: var(--color-terciario);
+    color: var(--color-primario);
+    transition: 0.8s ease;
+}
+
+.active {
+    font-weight: bolder;
+    /* peso de la fuente */
+    font-size: 1.05rem;
+    /* tamaño de la fuente */
+    transition: 0.3s ease;
+    color: var(--color-acento);
+}
+
+/* Menú Hamburguesa */
+.menu__checkbox {
+    display: none;
+}
+
+.menu__btn {
+    display: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+/* Estilo del icono hamburguesa */
+.menu__icon,
+.menu__icon::before,
+.menu__icon::after {
+    content: "";
+    display: block;
+    background: var(--color-primario);
+    height: 2px;
+    width: 25px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.menu__icon::before {
+    top: 8px;
+}
+
+.menu__icon::after {
+    top: -10px;
+}
+
+main {
+    min-height: calc(100vh - 305px);
+}
+
+/* Banner Principal */
+.banner {
+    width: 100%;
+    background-image: url('../images/IMG_6536.webp');
+    background-position: center;
+    background-size: cover;
+    margin: 0 auto;
+    image-rendering: auto;
+}
+
+/* Filtro oscuro */
+.banner__filter {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.198);
+}
+
+/* Contenedor de contenido */
+.banner__content {
+    text-align: center;
+    color: var(--color-primario);
+}
+
+.banner__title {
+    margin: 1rem;
+    text-transform: uppercase;
+    font-family: "BeVietnampro-bold", sans-serif;
+    font-size: clamp(2rem, 5vw, 5rem);
+    color: var(--color-primario);
+}
+
+.banner__description {
+    font-family: "Myriad Pro-regular", sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    animation: fadeIn 1.5s ease;
+}
+
+.banner__title span,
+.card__name span {
+    animation: fade-in 2s ease-in-out 1;
+    animation-fill-mode: forwards;
+    color: transparent;
+    text-shadow: transparent 0 0 0;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+        color: inherit;
+        text-shadow: rgba(0, 0, 0, 0.521) 2px 2px 2px;
+        ;
+    }
+}
+
+
+
+/* Botón */
+.banner__button {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--color-secundario);
+    color: var(--color-primario);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-family: "BeVietnampro-bold", sans-serif;
+    margin: 0 0 10px 0;
+}
+
+.banner__button:hover {
+    font-weight: bolder;
+    background-color: var(--color-terciario);
+}
+
+/* Animación */
+@keyframes fadeIn {
+    100% {
+        opacity: 0;
+        transform: translateY(20px);
+        /* Efecto de deslizamiento hacia arriba */
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(0);
+        /* Estado final */
+    }
+}
+
+
+::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    margin-right: 2px;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* ------ */
+
+/* Sub menu - Sticky */
+/* Container  */
+.sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: var(--color-primario);
+}
+
+/* Submenu */
+.submenu__list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+    padding: 20px 0;
+    background-color: var(--color-negro);
+    animation: changeBackground linear forwards;
+    font-size: 1.25rem;
+}
+
+[id] {
+    scroll-margin: 190px 0 0 0;
+}
+
+/* Buscador */
+.search {
+    padding: 15px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.search__form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search__field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search__label {
+    font-family: "BeVietnampro-bold", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-secundario);
+}
+
+.search__input {
+    width: 250px;
+    height: 40px;
+    padding: 0 15px;
+    border: 1px solid var(--color-secundario);
+    border-radius: 30px;
+    font-family: "Myriad Pro-light", sans-serif;
+}
+
+.search__input:focus {
+    outline: none;
+    border: 1px solid var(--color-terciario);
+}
+
+
+.search__button {
+    padding: 10px 25px;
+    font-family: "BeVietnampro-bold", sans-serif;
+    background-color: var(--color-secundario);
+    color: var(--color-primario);
+    font-size: 1.25rem;
+    font-weight: 400;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.search__button:hover {
+    background-color: var(--color-terciario);
+    transform: scale(1.05);
+    font-weight: bold;
+}
+
+/* PARALLAX */
+.parallax {
+    height: 100vh;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.parallax--inicio {
+    background-image: url('../images/25.jpg');
+}
+
+.parallax--mitad {
+    background-image: url('../images/26.jpg');
+}
+
+.parallax--final {
+    background-image: url('../images/merida.jpg');
+}
+
+/* SECCIÓN DESTINOS */
+.destinos {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.destinos__poster {
+    margin: 20px;
+    width: 100%;
+}
+
+.destinos__subtitulo {
+    font-family: "BeVietnampro-regular", serif;
+    font-size: clamp(1.2rem, 5vw, 2.5rem);
+    font-weight: 700;
+    color: var(--color-secundario);
+    text-align: center;
+    margin: 40px 0;
+}
+
+.destinos__parrafo {
+    font-family: "Myriad Pro-regular", serif;
+    color: var(--color-negro);
+    line-height: 1.6;
+    /* espacio entre las lineas del texto */
+    letter-spacing: 0.02em;
+    /* separa o une el espacio entre letras */
+    text-align: justify;
+    text-justify: auto;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    /* Separa las palabras largas solo por compatibilidad antigua */
+    -ms-hyphens: auto;
+    /* Separa las palabras largas solo por compatibilidad a expliradores antiguos */
+    overflow-wrap: break-word;
+    /* divide las palabras largas sin que se vea fuera de linea y da mejor visibilidad */
+    font-size: clamp(1rem, 3vw, 1.50rem);
+    font-weight: 400;
+    margin: 20px;
+}
+
+.destinos__enlace {
+    color: var(--color-acentos);
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+}
+
+.destinos__enlace::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--color-terciario);
+    transform: scaleX(0);
+    transition: transform 0.8s ease;
+}
+
+.destinos__enlace:hover::after {
+    transform: scaleX(1);
+}
+
+.destinos__linea {
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-acentos);
+    margin: 20px 0;
+    transform: scaleX(0);
+    /* esto da la animación de línea ya que horizontalmente esta en ( 0 ) */
+    transform-origin: center;
+    /* gira sobre sí mismo en el centro */
+    transition: transform 0.8s ease;
+    /* Para que la animación se ejecute al agregar la clase activa */
+}
+
+.destinos__linea--activa {
+    transform: scaleX(1);
+    /* este hace que la línea se expanda horizontalmente a su tamaño completo */
+}
+
+/* PAQUETE LISTA */
+.paquete-lista {
+    list-style: none;
+    /* Elimina los puntos de la lista */
+    padding: 0;
+    margin: 30px;
+    color: var(--color-negro);
+    font-family: "Myriad Pro-regular", sans-serif;
+    font-size: 1.1rem;
+    text-align: left;
+}
+
+.paquete-lista__item {
+    margin: 10px;
+    position: relative;
+}
+
+/* ESTRELLAS */
+.estrellas {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.estrella--llena {
+    color: var(--color-acento);
+}
+
+.estrella--vacia {
+    color: var(--color-fondo);
+}
+
+strong {
+    color: var(--color-secundario);
+}
+
+/* GALERIA */
+.galeria {
+    padding: 10px;
+    margin: 20px 10px;
+    text-align: center;
+}
+
+.galeria__contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    /* hace que la grid sea responsive  y ajusta automáticamente el número de columnas según el espacio disponible */
+    gap: 30px;
+}
+
+.galeria__item {
+    background: var(--color-primario);
+    overflow: hidden;
+    /* Evita que el contenido exceda los límites del contenedor */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 30px;
+}
+
+
+/* Estilo base para el div de la imagen */
+.galeria__imagen {
+    height: 400px;
+    width: 100%;
+    background-size: cover;
+    /* Ajusta la imagen para cubrir todo el contenedor */
+    background-position: center;
+    /* Centra la imagen dentro del contenedor */
+    background-repeat: no-repeat;
+    /* Evita que la imagen se repita si es más pequeña que el contenedor */
+    display: block;
+    transition: filter 0.3s ease;
+}
+
+/* Galeria de destinos */
+/* Atardecer en el Salto Ángel, Delta del Orinoco, Parque Nacional Canaima y Roraima  */
+.galeria__item:nth-child(1) .galeria__imagen {
+    background-image: url('../images/8.webp');
+}
+
+.galeria__item:nth-child(2) .galeria__imagen {
+    background-image: url('../images/9.webp');
+}
+
+
+.galeria__item:nth-child(3) .galeria__imagen {
+    background-image: url('../images/10.webp');
+}
+
+.galeria__item:nth-child(4) .galeria__imagen {
+    background-image: url('../images/12.webp');
+}
+
+/* Galeria de excursiones */
+/* Cascada el Vino, senderismo, la Olla y Cayos Venezolanos */
+.destinos__galeria:nth-child(1) .galeria__imagen {
+    background-image: url('../images/cascadaelvino.webp');
+}
+
+.destinos__galeria:nth-child(2) .galeria__imagen {
+    background-image: url('../images/senderismo.webp');
+}
+
+.destinos__galeria:nth-child(3) .galeria__imagen {
+    background-image: url('../images/laolla.webp');
+}
+
+.destinos__galeria:nth-child(4) .galeria__imagen {
+    background-image: url('../images/cayo5.webp');
+}
+
+/* Efecto Hover para las imágenes */
+.galeria__imagen:hover {
+    filter: grayscale(1);
+    cursor: pointer;
+}
+
+.galeria__titulo {
+    font-family: "BeVietnampro-bold", serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-secundario);
+    margin: 20px 20px 5px 20px;
+}
+
+.galeria__descripcion {
+    font-family: "Myriad Pro-regular", serif;
+    font-size: 1rem;
+    /* Tamaño de la fuente para el texto */
+    font-weight: 400;
+    /* Peso normal para el texto */
+    color: var(--color-negro);
+    line-height: 1.6;
+    /* espacio entre las lineas del texto */
+    letter-spacing: 0.02em;
+    /* separa o une el espacio entre letras */
+    text-align: justify;
+    text-justify: auto;
+    hyphens: auto;
+    /* divide la palabra con guiones para dar mejor visibilidad al texto */
+    -webkit-hyphens: auto;
+    /* Separa las palabras largas solo por compatibilidad antigua */
+    -ms-hyphens: auto;
+    /* Separa las palabras largas solo por compatibilidad a expliradores antiguos */
+    overflow-wrap: break-word;
+    /* divide las palabras largas sin que se vea fuera de linea y da mejor visibilidad al texto*/
+    margin: 0 20px 0 20px;
+}
+
+.galeria__boton {
+    padding: 10px 20px;
+    background-color: var(--color-secundario);
+    color: var(--color-primario);
+    font-family: "BeVietnampro-bold", sans-serif;
+    font-size: 1.25rem;
+    /* tamaño de la fuente */
+    font-weight: 400;
+    /* peso de la fuente */
+    cursor: pointer;
+    margin: 20px 0;
+    border-radius: 30px;
+    border: 1px solid var(--color-primario);
+    transition: background-color 0.3s ease-in-out;
+}
+
+.galeria__boton:hover {
+    background-color: var(--color-terciario);
+    color: var(--color-primario);
+    font-weight: bold;
+    /* peso de la fuente */
+}
+
+.galeria__precio {
+    display: block;
+    margin: 20px 0;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-primario);
+    background-color: var(--color-negro);
+}
+
+/* SECCIÓN IMÁGENES */
+/* Slider */
+.slide {
+    margin: 0 0 60px;
+}
+
+.slide-container {
+    position: relative;
+    max-width: min(980px, 92vw);
+    margin: 0 auto;
+    overflow: hidden;
+    /* Oculta el contenido que excede el contenedor */
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgba(0, 117, 89, 0.2), rgba(166, 196, 219, 0.15));
+    box-shadow: 0 14px 28px rgba(47, 47, 47, 0.22);
+}
+
+.my-slides {
+    height: 100vh;
+    display: none;
+    position: relative;
+    opacity: 0;
+    transition: all 0.9s ease-in-out;
+}
+
+.my-slides.active {
+    display: block;
+    opacity: 1;
+}
+
+.my-slides,
+.item {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    transition: all 0.9s ease-in-out;
+}
+
+.my-slides img,
+.item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(1.03) contrast(1.02);
+    transition: all 0.9s ease-in-out;
+}
+
+.prev,
+.next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    /* Centra verticalmente los botones */
+    width: 44px;
+    height: 44px;
+    display: grid;
+    /* grid para centrar el contenido del botón */
+    place-items: center;
+    /* Centra el contenido del botón */
+    color: var(--color-primario);
+    /* Color para las flechas de navegación del slider */
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    background-color: rgba(47, 47, 47, 0.45);
+    border: 1px solid rgba(254, 254, 254, 0.28);
+    backdrop-filter: blur(2px);
+    /* Efecto de desenfoque para mejorar la legibilidad de las flechas sobre la imagen */
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    /* Transición suave para el cambio de color y el efecto hover */
+    user-select: none;
+    /* Evita que el texto de las flechas se seleccione al hacer clic */
+}
+
+.prev {
+    left: 14px;
+}
+
+.next {
+    right: 14px;
+}
+
+.prev:hover,
+.next:hover {
+    background-color: var(--color-secundario);
+    transform: translateY(-50%) scale(1.05);
+    /* Aumenta el tamaño del botón al pasar el mouse */
+}
+
+.numbertext {
+    position: absolute;
+    /* Posiciona el número en la esquina superior izquierda de cada imagen del slider */
+    top: 14px;
+    left: 14px;
+    padding: 6px 10px;
+    color: var(--color-primario);
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 999px;
+    background-color: rgba(47, 47, 47, 0.45);
+}
+
+.text {
+    font-family: "BeVietnampro-regular", serif;
+    /* Fuente para los titulos de imagenes en el Slider */
+    position: absolute;
+    /* Posiciona el texto en la parte inferior de cada imagen del slider */
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    padding: 12px 14px;
+    color: var(--color-primario);
+    /* Color para los titulos de imagenes en el Slider */
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(47, 47, 47, 0.3), rgba(47, 47, 47, 0.7));
+}
+
+.container__dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 20px;
+}
+
+.dot {
+    cursor: pointer;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(47, 47, 47, 0.25);
+    border: 2px solid var(--color-primario);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.dot:hover,
+.dot.active {
+    background-color: var(--color-secundario);
+    transform: scale(1.15);
+    /* Aumenta el tamaño del punto activo o al pasar el mouse */
+}
+
+.fade {
+    animation: slideFade 0.9s ease;
+}
+
+/* Animación para el slider */
+@keyframes slideFade {
+
+    /* Desde un estado ligeramente ampliado y con baja opacidad... */
+    from {
+        opacity: 0.3;
+        transform: scale(1.01);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* PÁGINA SOBRE NOSOTROS */
+/* Container banner */
+.banner__about {
+    background-image: url('../images/6517.webp');
+    /* Imagen de fondo para el banner */
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+    margin: 0 auto;
+    image-rendering: auto;
+}
+
+.sobrenotros--imagen img:hover {
+    filter: grayscale(1);
+    /* Aplica efecto de escala de grises al pasar el mouse */
+    cursor: pointer;
+}
+
+.about {
+    margin: 40px;
+    line-height: 1;
+}
+
+.about__title {
+    text-align: center;
+    color: var(--color-secundario);
+    /* Color para el título */
+    font-size: 2.5rem;
+    margin: 0 0 20px 0;
+    /* Margen para el título */
+}
+
+/* Sección Sobre Nosotros */
+/* Grid */
+.about__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* Ajusta automáticamente el número de columnas según el espacio disponible */
+    align-items: center;
+    max-width: 1200px;
+    /* Ancho máximo del contenedor */
+    margin: 0 auto;
+    border-radius: 30px;
+    overflow: hidden;
+    /* Asegura que nada de lo que hay dentro se salga de las esquinas redondeadas */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: #48acf820;
+}
+
+.about__grid-item {
+    height: 500px;
+    align-content: center;
+}
+
+/* Estilo base para el div de la imagen */
+.about__image {
+    height: 100%;
+    width: 100%;
+    background-size: cover;
+    /* Asegurar que la imagen cubra todo el contenedor sin distorsionarse */
+    background-position: center;
+    /* Centrar la imagen dentro del contenedor */
+    background-repeat: no-repeat;
+    /* Evitar que la imagen se repita si es más pequeña que el contenedor */
+    display: block;
+    transition: filter 0.3s ease;
+    /* Transición suave para el efecto hover */
+}
+
+/* Celda 1: La Iguana */
+.about__grid-item:nth-child(1) .about__image {
+    background-image: url('../images/28.jpg');
+}
+
+/* Celda 4: El Cocodrilo 1 */
+.about__grid-item:nth-child(4) .about__image {
+    background-image: url('../images/7.jpg');
+}
+
+/* Celda 5: El Mono 2 */
+.about__grid-item:nth-child(5) .about__image {
+    background-image: url('../images/31.jpg');
+}
+
+/* Efecto Hover para las imágenes */
+.about__image:hover {
+    filter: grayscale(1);
+    cursor: pointer;
+}
+
+.about__subtitulo {
+    font-family: "BeVietnampro-bold", serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-secundario);
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Sección Equipo */
+.team {
+    padding: 40px 20px;
+}
+
+.team__titulo {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    color: var(--color-secundario);
+}
+
+.team__contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Ajusta automáticamente el número de columnas según el espacio disponible */
+    gap: 30px;
+    max-width: 1200px;
+    /* Ancho máximo del contenedor */
+    margin: 0 auto;
+}
+
+/* Card de equipo */
+.card {
+    background-color: #48acf820;
+    border-radius: 30px;
+    overflow: hidden;
+    /* Asegura que nada de lo que hay dentro se salga de las esquinas redondeadas */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilo base para el contenedor de la imagen */
+.card__imagen {
+    height: 300px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: block;
+}
+
+.team__card:nth-child(1) .card__imagen {
+    background-image: url('../images/cynthia.webp');
+}
+
+.team__card:nth-child(2) .card__imagen {
+    background-image: url('../images/jose.webp');
+}
+
+.team__card:nth-child(3) .card__imagen {
+    background-image: url('../images/josefina.webp');
+}
+
+.team__card:nth-child(4) .card__imagen {
+    background-image: url('../images/maria.webp');
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    filter: grayscale(1);
+}
+
+.card__name {
+    font-family: "BeVietnamPro", sans-serif;
+    font-size: 1.5rem;
+    padding: 20px 15px 2px;
+    color: var(--color-secundario);
+}
+
+.card__role {
+    font-family: "BeVietnamPro", sans-serif;
+    font-size: 1.1rem;
+    padding: 0 15px 10px;
+    color: var(--color-secundario);
+}
+
+.card__descripcion {
+    font-family: "Myriad Pro", serif;
+    font-size: 1rem;
+    color: var(--color-negro);
+    line-height: 1.5;
+    text-align: justify;
+    padding: 0 15px 20px;
+}
+
+/* PÁGINAS DESTINOS*/
+/* Banner reserva */
+.banner__destinos {
+    background-image: url(../images/IMG_6515.webp);
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}
+
+
+/* Contenedor principal */
+.destinos__grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(1, 250px);
+    gap: 20px;
+    padding: 20px;
+}
+
+
+.destinos__card:first-child {
+    grid-column: 1 / 4;
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: justify;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+}
+
+.destinos__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.destinos__card:last-child {
+    grid-column: 2/ 4;
+    grid-row: 2 / 3;
+
+}
+
+.destinos__img {
+    filter: saturate(1);
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+
+
+.destinos__img:hover {
+    transform: scale(1.05);
+
+}
+
+
+/* Títulos sobre las imágenes */
+.destinos__titulo {
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin: 10px 0;
+    padding: 10px 20px;
+    white-space: nowrap;
+
+}
+
+
+/* Lightbox Modal */
+#lightbox {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+    animation: fadeIn 0.9s ease;
+}
+
+#lightbox.active {
+    display: flex;
+}
+
+#lightbox-image {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+    object-fit: contain;
+}
+
+img {
+    width: 200px;
+    height: 150px;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(51, 51, 51, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#lightbox-close {
+    position: absolute;
+    top: 80px;
+    right: 40px;
+    font-size: 80px;
+    color: white;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.5);
+    text-shadow: 2px 2px 12px var(--color-secundario);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+#lightbox-close:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.activeimg {
+    animation: zoomIn 0.4s ease;
+    width: 900px;
+    height: auto;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    box-shadow: 0 12px 40px rgba(203, 169, 169, 0.3);
+    background-color: rgba(0, 0, 0, 0);
+    border-radius: 12px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+/* IFRAME DE VIDEO */
+.videos {
+    height: 85vh;
+    overflow: hidden;
+    position: relative;
+    margin: 50px;
+}
+
+.videos__galeria {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+}
+
+.videos__grid {
+    display: grid;
+    /* Ajusta automáticamente el número de columnas según el espacio disponible */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    gap: 20px;
+
+}
+
+.videos__card {
+    width: 100%;
+    height: 500px;
+    aspect-ratio: 9 / 16;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: #000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.videos__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.videos__iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(1);
+    transition: filter 0.3s ease;
+    cursor: pointer;
+}
+
+/* PÁGINAS RESERVAS, LOGIN, REGISTRO Y CONTACTO */
+/* Banner reserva */
+.banner__reservas {
+    background-image: url('../images/6520.webp');
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+    margin: 0 auto;
+    image-rendering: auto;
+
+}
+
+/* Banner Login */
+.banner__login {
+    background-image: url('../images/6521.webp');
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+    margin: 0 auto;
+    image-rendering: auto;
+
+}
+
+/* Banner Registro */
+.banner__signup {
+    background-image: url('../images/6531.webp');
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+    margin: 0 auto;
+    image-rendering: auto;
+}
+
+/* Banner Contacto */
+.banner__contact {
+    background-image: url('../images/6527.webp');
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+    margin: 0 auto;
+    image-rendering: auto;
+}
+
+
+/* Contenido Reservas, Login, Registro y Contacto */
+.reserve,
+.login,
+.signup,
+.contact {
+    padding: 40px 20px;
+    background-color: var(--color-primario);
+}
+
+/* Titulos y descripciones de Reservas, Login, Registro y Contacto */
+.reserve__title,
+.login__title,
+.signup__title,
+.contact__title,
+.location__title {
+    font-family: "BeVietnampro-bold", serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-secundario);
+    text-align: center;
+    margin: 15px;
+}
+
+.reserve__description,
+.contact__description {
+    font-family: "Myriad Pro-regular", serif;
+    font-size: 1.2rem;
+    color: var(--color-negro);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Formulario */
+.form {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.form__fieldset {
+    border: 1px solid var(--color-secundario);
+    padding: 25px;
+    margin-bottom: 25px;
+    background-color: var(--color-primario);
+    border-radius: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form__legend {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-secundario);
+    padding: 0 10px;
+}
+
+.form__group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form__label {
+    font-weight: 600;
+    color: var(--color-negro);
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.form__label--radio,
+.form__label--checkbox {
+    font-weight: 400;
+    margin-left: 8px;
+    display: inline;
+    margin-bottom: 0;
+}
+
+.form__input,
+.form__select,
+.form__textarea {
+    padding: 12px 15px;
+    border: 1px solid var(--color-terciario);
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-negro);
+    transition: border-color 0.3s ease;
+    border-radius: 30px;
+}
+
+.form__input:focus,
+.form__select:focus,
+.form__textarea:focus {
+    outline: none;
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 5px rgba(0, 117, 89, 0.3);
+}
+
+.form__input--readonly {
+    background-color: var(--color-primario);
+    cursor: not-allowed;
+}
+
+.form__textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form__radio {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.form__radio input[type="radio"] {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+}
+
+.form__group--checkbox {
+    flex-direction: row;
+    align-items: center;
+    margin: 15px;
+}
+
+.form__group--checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    margin: 0px 8px;
+}
+
+.form__button {
+    background-color: var(--color-secundario);
+    color: var(--color-primario);
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-family: "BeVietnampro-bold", sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 100%;
+    border-radius: 30px;
+    border: none;
+    /* Asegura que no tenga borde de botón por defecto */
+}
+
+.form__button:hover {
+    background-color: var(--color-terciario);
+    color: var(--color-primario);
+    font-weight: bold;
+}
+
+.form__button:active {
+    transform: scale(0.98);
+}
+
+/* Enlaces dentro del formulario */
+.form__link {
+    display: block;
+    position: relative;
+    margin-top: 20px;
+    text-align: center;
+    color: var(--color-negro);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form__link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--color-terciario);
+    transform: scaleX(0);
+    transition: transform 0.8s ease;
+}
+
+.form__link:hover::after {
+    transform: scaleX(0.6);
+}
+
+
+/* Login y Registro */
+/* Ajustes de ancho para formularios pequeños */
+.form--login,
+.form--registro {
+    max-width: 520px;
+}
+
+/* Ajustes de padding y margenes reducidos (tus reglas originales de ID) */
+.form--login .form__fieldset,
+.form--registro .form__fieldset {
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.form--login .form__group,
+.form--registro .form__group {
+    margin-bottom: 14px;
+}
+
+.form--login .form__input,
+.form--registro .form__input {
+    padding: 10px 12px;
+}
+
+.form--login .form__button,
+.form--registro .form__button {
+    padding: 12px 24px;
+    font-size: 1rem;
+}
+
+.form--login .form__link,
+.form--registro .form__link {
+    margin-top: 14px;
+    font-size: 0.95rem;
+}
+
+/* Estilo para el icono del calendario (Webkit) */
+::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    margin-right: 2px;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Container Contacto */
+.contact__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* Container Mapa */
+.contact__container--mapa {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    justify-content: center;
+}
+
+
+.contact__map--container {
+    flex: 1;
+    /* Permite que el contenedor del mapa ocupe el espacio disponible */
+    width: 40vw;
+    height: 50vh;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin: 0px 0px 40px 0px;
+    justify-content: center;
+}
+
+
+/* Botón enlace más información */
+.form__button--link {
+    margin: 10px 0 0 20px;
+    text-decoration: none;
+    text-align: center;
+    justify-content: center;
+    display: block;
+}
+
+/* Lista de datos */
+.contact__list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.contact__list-item {
+    display: flex;
+    justify-items: center;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: 1.25rem;
+    margin: 0 0 15px 0;
+    color: var(--color-negro);
+    text-align: left;
+}
+
+.contact__icon {
+    width: 30px;
+    height: auto;
+    margin-right: 15px;
+}
+
+.cont {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+    position: sticky;
+    top: 0;
+    align-items: center;
+}
+
+.contact__container--mapa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 0 0 0 50px;
+    gap: 10px;
+}
+
+.contact__map {
+    width: 100%;
+}
+
+/* FOOTER */
+.footer {
+    width: 100%;
+    background-color: var(--color-terciario);
+    color: var(--color-primario);
+    padding: 20px 20px;
+}
+
+.footer__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.footer__section {
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0 20px 0;
+}
+
+.footer__title {
+    font-family: "BeVietnampro-bold", serif;
+    color: var(--color-primario);
+    margin-bottom: 15px;
+    font-size: 1.25rem;
+}
+
+.footer__list {
+    font-family: "Myriad pro-regular", serif;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer__list--social {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+}
+
+.footer__item {
+    font-family: "BeVietnampro-bold", serif;
+    font-size: 1.10rem;
+}
+
+.footer__link {
+    font-family: "Myriad Pro-regular", serif;
+    text-decoration: none;
+    color: var(--color-primario);
+    transition: all 0.3s ease;
+}
+
+.footer__link:hover {
+    font-weight: bold;
+    font-size: 1.25rem;
+}
+
+.footer__icon {
+    width: 24px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+
+.footer__icon:hover {
+    transform: scale(1.5);
+}
+
+.footer__bottom {
+    grid-column: 1 / -1;
+    text-align: center;
+
+    border-top: 1px solid var(--color-primario);
+}
+
+
+.footer__copyright {
+    font-family: "Myriad Pro-light", serif;
+    font-size: 0.9rem;
+    padding: 10px 0;
+}
+
+
+/* responsives */
+/* Media Query para distintas pantallas del CSS*/
+
+/* Media Query de menu hamburgesa */
+@media (max-width: 800px) {
+    .menu__btn {
+        display: block;
+        /* Aparece en móvil */
+    }
+
+    .menu__list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: black;
+        flex-direction: column;
+        padding: 20px 0;
+        gap: 20px;
+        clip-path: circle(0% at 100% 0);
+        /* Efecto de cortina oculto */
+        transition: clip-path 0.5s ease-in-out;
+    }
+
+    /* Cuando el checkbox está marcado, mostramos la lista */
+    .menu__checkbox:checked~.menu__list {
+        clip-path: circle(150% at 100% 0);
+    }
+
+    /* Animación del icono a una "X" al abrir */
+    .menu__checkbox:checked+.menu__btn .menu__icon {
+        background: transparent;
+    }
+
+    .menu__checkbox:checked+.menu__btn .menu__icon::before {
+        transform: rotate(45deg);
+        top: 0;
+    }
+
+    .menu__checkbox:checked+.menu__btn .menu__icon::after {
+        transform: rotate(-45deg);
+        top: -2px;
+    }
+}
+
+@media (min-width: 1025px) {
+    .banner {
+        width: 100%;
+        background-position: center;
+        background-size: cover;
+    }
+
+    .banner__destinos,
+    .banner__reserve,
+    .banner__login,
+    .banner__signup,
+    .banner__contact,
+    .banner__about {
+        width: 100%;
+        margin: 0 auto;
+        display: block;
+        aspect-ratio: 2 / 1;
+        background-position: center;
+    }
+
+    .banner__filter {
+
+        min-height: 110vh;
+
+    }
+}
+
+/* Media Queries para tablet */
+@media (max-width: 768px) {
+
+    .banner,
+    .banner__destinos,
+    .banner__reserve,
+    .banner__login,
+    .banner__signup,
+    .banner__contact,
+    .banner__about {
+        width: 100%;
+        margin: 0 auto;
+        display: block;
+        aspect-ratio: 1 / 1.2;
+        background-position: center;
+    }
+
+    .banner__filter {
+        min-height: 100vh;
+        padding: 0 16px;
+    }
+
+    .banner__content {
+        width: min(92%, 780px);
+    }
+
+    .banner__title {
+        font-size: clamp(1.75rem, 7vw, 3rem);
+        line-height: 1.2;
+    }
+
+    .banner__description {
+        font-size: clamp(1rem, 3.6vw, 1.2rem);
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 480px) {
+    [id] {
+        scroll-margin: 50px 0 0 0;
+    }
+}
+
+
+/* Media Query para Móviles buscador */
+@media (max-width: 992px) {
+    .search__form {
+        display: flex;
+        flex-direction: row;
+        /* Cambiado de column a row para mantener la línea */
+        width: 100%;
+        /* Ocupa todo el ancho disponible */
+        justify-content: space-between;
+        /* Distribuye los elementos a lo largo */
+        align-items: center;
+        gap: 10px;
+        /* Espacio entre los campos del buscador */
+    }
+
+    .search__field {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex: 1;
+        /* Esto hace que los campos crezcan para llenar el espacio */
+        gap: 6px;
+    }
+
+    .search__input {
+        flex: 1;
+        /* El input ocupará el espacio restante del campo */
+        width: auto;
+        /* Permite que el input se ajuste al espacio disponible */
+        min-width: 50px;
+        /* Un mínimo para que no desaparezca */
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    .search__label {
+        white-space: nowrap;
+        /* Evita que el texto salte de línea */
+        font-size: 1.1rem;
+    }
+
+    .search__button {
+        font-size: 1rem;
+        padding: 8px 20px;
+        white-space: nowrap;
+        /* El botón mantiene su tamaño sin deformarse */
+    }
+}
+
+@media (max-width: 800px) {
+
+    .sticky-bar {
+        position: relative;
+    }
+
+    .search__form {
+        display: flex;
+        flex-direction: row;
+        /* Cambiado de column a row para mantener la línea */
+        width: 100%;
+        /* Ocupa todo el ancho disponible */
+        justify-content: space-between;
+        /* Distribuye los elementos a lo largo */
+        align-items: center;
+        gap: 10px;
+    }
+
+    .search__field {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex: 1;
+        /* Esto hace que los campos crezcan para llenar el espacio */
+        gap: 6px;
+    }
+
+    .search__input {
+        flex: 1;
+        /* El input ocupará el espacio restante del espacio disponible */
+        width: auto;
+        /* Permite que el input se ajuste al espacio disponible */
+        min-width: 50px;
+        /* Un mínimo para que no desaparezca */
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    .search__label {
+        white-space: nowrap;
+        /* Evita que el texto salte de línea */
+        font-size: 1.1rem;
+    }
+
+    .search__button {
+        font-size: 1rem;
+        padding: 8px 20px;
+        white-space: nowrap;
+        /* El botón mantiene su tamaño sin deformarse */
+    }
+}
+
+@media (max-width: 600px) {
+    .sticky-bar {
+        position: relative;
+    }
+
+    .submenu__list {
+        gap: 6px;
+        font-size: 0.7rem;
+        overflow-x: hidden;
+        white-space: nowrap;
+        padding: 8px 10px;
+    }
+
+    .search__form {
+        flex-direction: column;
+        width: 80%;
+        margin: 0 auto;
+        gap: 6px;
+    }
+
+    .search__field {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 6px;
+    }
+
+    .search__input {
+        width: 100%;
+        font-size: 0.85rem;
+        padding: 6px 8px;
+
+    }
+
+    .search__button {
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .submenu__list {
+        gap: 10px;
+        font-size: 0.925rem;
+        padding: 6px 8px;
+    }
+
+    .search__form {
+        width: 100%;
+    }
+
+    .search__input {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+
+    .search__button {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+    }
+}
+
+/* Tablet y superiores mantener parallax */
+@media (max-width: 1024px) {
+    .parallax {
+        height: 70vh;
+        background-attachment: fixed;
+    }
+}
+
+/* Movil mantener parallax  */
+@media (max-width: 767px) {
+    .parallax {
+        height: 50vh;
+        background-attachment: scroll;
+        /* evita el scroll asi no se ve el parallax para pantallas pequeñas */
+    }
+}
+
+
+/* Móvil */
+@media (max-width: 480px) {
+    .banner__filter {
+        height: 10vh;
+        min-height: 50vh;
+    }
+
+    .banner,
+    .banner__destinos,
+    .banner__reservas,
+    .banner__login,
+    .banner__signup,
+    .banner__contact,
+    .banner__about {
+        width: 100%;
+        height: 50vh;
+        image-rendering: auto;
+
+
+    }
+
+    .about {
+        margin: 20px 14px;
+    }
+
+    .about__title {
+        font-size: 1.8rem;
+    }
+
+    .about__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about__grid-item {
+        height: auto;
+    }
+
+    .about__image {
+        min-height: 260px;
+    }
+
+    .about__grid-item:nth-child(3) {
+        order: 2;
+    }
+
+    .about__grid-item:nth-child(4) {
+        order: 1;
+    }
+
+    .about__subtitulo {
+        font-size: 1.4rem;
+        margin: 14px 0;
+    }
+
+    .about__descripcion {
+        margin: 12px 16px 18px;
+        font-size: 1rem;
+        line-height: 1.5;
+        text-indent: 0;
+    }
+
+    .team {
+        padding: 28px 14px;
+    }
+
+    .team__titulo {
+        font-size: 1.9rem;
+        margin-bottom: 24px;
+    }
+
+    .team__contenedor {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card__imagen {
+        height: 250px;
+    }
+}
+
+
+/* Responsive: En tablets/celulares se ve una sola columna */
+@media (max-width: 850px)  and (min-width: 481px) {
+    .destinos__grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .destinos__card:first-child,
+    .destinos__card:last-child {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .destinos__card {
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    .destinos__img {
+        height: 220px;
+    }
+
+    .destinos__titulo {
+        position: relative;
+        bottom: 50px;
+        left: 50%;
+        overflow: hidden;
+        transform: none;
+        white-space: normal;
+        max-width: 100%;
+        margin: 8px 0 0;
+        padding: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .destinos__grid {
+        padding: 12px;
+        gap: 16px;
+    }
+
+    .destinos__card {
+        border-radius: 12px;
+    }
+
+    .destinos__img {
+        height: 200px;
+    }
+
+    .destinos__titulo {
+        position: relative;
+        bottom: 40px;
+        left: 40%;
+        overflow: hidden;
+        transform: none;
+        white-space: normal;
+        max-width: 100%;
+        margin: 4px 0 0 0;
+        padding: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .videos__grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+
+/* Media Query para Móviles */
+@media (max-width: 600px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .contact__container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .contact__container--mapa {
+        margin: 0 0 20px 0;
+        width: 100%;
+    }
+
+    .contact__map--container {
+        width: 85%;
+        max-width: 600px;
+        margin: 0 0 20px 0;
+    }
+
+
+    .contact__title {
+        font-size: 2rem;
+        /* Ajusta el tamaño del título para pantallas pequeñas */
+    }
+
+    .contact__iframe {
+        height: auto;
+        /* Permite que el iframe se ajuste a su contenido en lugar de tener una altura fija */
+    }
+}
+
+
+@media (min-width: 601px) and (max-width: 800px) {
+    .contact__container {
+        display: flex;
+        flex-direction: column;
+        /* Sigue en columna para dar espacio al mapa */
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    .contact__map--container {
+        width: 90%;
+        margin: 0 auto;
+        gap: 50px;
+    }
+
+    .form__button {
+        margin: 0 0 0 40px;
+
+    }
+}
+
+
+@media (max-width: 1024px) {
+    .footer__container {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer {
+        padding: 20px 10px;
+    }
+
+    .footer__container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+        align-items: center;
+        padding: 0;
+    }
+
+    .footer__section {
+        margin: 10px 0;
+    }
+
+    .footer__title {
+        font-size: 1.1rem;
+    }
+
+    .footer__list {
+        gap: 8px;
+    }
+
+    .footer__item {
+        font-size: 1rem;
+    }
+
+    .footer__link {
+        font-size: 0.95rem;
+    }
+
+    .footer__link:hover {
+        font-size: 1.1rem;
+    }
+
+    .footer__list--social {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .footer__icon {
+        width: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer {
+        padding: 15px 8px;
+    }
+
+    .footer__container {
+        gap: 15px;
+    }
+
+    .footer__title {
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .footer__item {
+        font-size: 0.9rem;
+    }
+
+    .footer__link {
+        font-size: 0.85rem;
+    }
+
+    .footer__copyright {
+        font-size: 0.8rem;
+        padding: 8px 0;
+    }
+
+    .footer__icon {
+        width: 18px;
+    }
+}

@@ -1,0 +1,243 @@
+<!-- En este codigo HTML se muestra la estructura de la pagina de contacto
+cuenta con una estructura: 
+- Header (logo, menu de navegacion y boton de inicio de sesion)
+- Banner principal con titulo, descripcion y boton de llamada a la accion
+- Formulario de contacto 
+- Seccion de ubicacion de la empresa 
+- Informacion de contacto 
+- Pie de pagina
+-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Contacto - Latitud 10</title>
+    <link rel='icon' type='image/x-icon' href='images/isotipolatitud.svg'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' href='css/main.css'>
+    <script src='js/main.js' defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <!--Seccion del logo y header de la pagina, con el menu de navegacion y el boton de inicio de sesion -->
+        <div class="header__logo">
+            <img src="images/logo.png" alt="Latitud 10" class="header__logo-img">
+        </div>
+        <!-- menu hamburguesa -->
+        <nav class="header__nav menu">
+
+            <input type="checkbox" id="menu-toggle" class="menu__checkbox">
+            <label for="menu-toggle" class="menu__btn">
+                <span class="menu__icon"></span>
+            </label>
+
+            <ul class="menu__list">
+                <li class="menu__item"><a class="menu__link menu__link--active" href='index.html'>INICIO</a></li>
+                <li class="menu__item"><a class="menu__link" href='nosotros.html'>NOSOTROS</a></li>
+                <li class="menu__item"><a class="menu__link" href='destinos.html'>DESTINOS</a></li>
+                <li class="menu__item"><a class="menu__link" href='reservas.html'>RESERVAS</a></li>
+                <li class="menu__item"><a class="menu__link" href='contacto.html'>CONTACTO</a></li>
+                <li class="menu__item">
+
+                    <!-- boton de llamada a la accion para iniciar sesion con un mejor estilo visual a la pagina con CSS -->
+                    <a class="menu__link menu__link--button" href="login.html">INICIAR SESIÓN</a>
+                </li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main>
+        <!--  banner de la pagina de reservas que asu vez es publicidad para atrer a otros destinos a los vitantes
+        - Efecto de aparecer letras como si fuera una maquina de escribir -->
+        <div class="banner__contact">
+            <div class="banner__filter">
+                <div class="banner__container">
+                    <div class="banner__content">
+                        <h1 class="banner__title">Visita Salto el Angel</h1>
+                        <p class="banner__description">(Kerepakupai Vená) una de las maravillas del mundo.</p>
+                        <a href="destinos.html#selva" class="banner__button">Ver más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de contacto basico 
+        con campos para nombre, correo electrónico y mensaje
+        - atrubuto archivo para adjuntar archivos
+        - casilla de verificación para aceptar términos y condiciones
+        -->
+        <div class="contact__container">
+            <section class="contact contact--form">
+                <h2 class="contact__title">Contacto</h2>
+                <p class="contact__description">¿Tienes preguntas o quieres reservar una aventura? ¡Contáctanos!</p>
+
+                <fieldset class="form__fieldset">
+                    <!-- Agrupa los campos del formulario -->
+                    <form action="#" method="#" class="formulario">
+                        <!-- Título del campo con borde -->
+                        <legend class="form__legend">Formulario de Contacto</legend>
+                        <div class="form__group">
+                            <!-- atributo placeholder para dar una pista al usuario de lo que debe ingresar en el campo de nombre -->
+                            <label class="form__label" for="name">Nombre</label>
+                            <input class="form__input" type="text" id="name" name="name" placeholder="Tu nombre"
+                                required>
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label" for="apellido">Apellidos</label>
+                            <input class="form__input" type="text" id="apellido" name="apellido"
+                                placeholder="Tus apellidos" required>
+                        </div>
+                        <!-- atributo For para asociar la etiqueta con el campo de correo electronico y el atributo
+                        - required para indicar que el campo es obligatorio
+                        - Type email para especificar el tipo de campo 
+                        - id email para asociar la etiqueta con el campo de correo electronico -->
+                        <div class="form__group">
+                            <label class="form__label" for="email">Correo Electrónico</label>
+                            <input class="form__input" type="email" id="email" name="email"
+                                placeholder="correo@ejemplo.com" required>
+                        </div>
+                        <!-- Etiqueta textarea para el campo de mensaje
+                        -Rows para especificar el número de filas visibles del área de texto
+                        -Atributo placeholder para dar una pista al usuario de lo que debe ingresar en el campo de mensaje -->
+                        <div class="form__group">
+                            <label class="form__label" for="message">Mensaje</label>
+                            <textarea class="form__textarea" id="message" name="message" rows="5"
+                                placeholder="Escribe tu mensaje aquí" required></textarea>
+                        </div>
+                        <!-- atributo for archivo para asociar la etiqueta con el campo de adjuntar archivo
+                        - accept para especificar los tipos de archivos permitidos
+                        - atributo type file para indicar que el campo es para subir archivos -->
+                        <div class="form__group">
+                            <label class="form__label" for="archivo">Adjunta un archivo:</label>
+                            <input class="form__input" type="file" id="archivo" name="archivo"
+                                accept=".pdf, .doc, .docx, .jpg">
+                        </div>
+                        <!-- atributo type checkbox para crear una casilla de verificación
+                        - required para indicar que es obligatorio marcar la casilla antes de enviar el formulario
+                        - atributo id para asociar la etiqueta con la casilla de verificación y el atributo -->
+                        <div class="form__group form__group--checkbox">
+                            <input type="checkbox" id="terminos" name="terminos" required>
+                            <label for="terminos" class="form__label--checkbox">Acepto los términos y
+                                condiciones</label>
+                        </div>
+
+                        <button class="form__button" type="submit">Enviar</button>
+
+                </fieldset>
+                </form>
+            </section>
+
+            <!-- 
+            Seccion de mapa
+            - información de contacto 
+            -->
+
+            <section class="contact__container--mapa">
+                <h2 class="location__title">Ubicación e Información de Contacto</h2>
+                <p class="contact__description">¡Tu próxima aventura está a solo un mensaje de distancia, atrévete a
+                    contactarnos hoy!</p>
+                <!-- Iframe de google maps con la ubicacion de la empresa -->
+                <div class="contact__map--container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3928.3807549672424!2d-69.28752582549075!3d10.067854771864518!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e875d87216ee7c1%3A0xc1dcb750c802a347!2sCentro%20Comercial%20Ciudad%20Par%C3%ADs!5e0!3m2!1ses!2ses!4v1775833316992!5m2!1ses!2ses"
+                        width="100%" height="500px" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <button class="form__button" data-page="datoscontacto.html" title="Invitacion">Contacto</button>
+                <div id="contenedorflot">
+                    <ul></ul>
+                </div>
+        </div>
+</section>
+        </div>
+
+    </main>
+
+    <!-- 
+    Pie de pagina 
+    - Enlaces de interes pagina para el usario
+    - Iconos  SVG de redes sociales
+    - Enlaces a las respectivas paginas de cada red social
+    -->
+    <footer class="footer">
+
+        <div class="footer__container">
+            <div class="footer__section">
+                <!-- Enlaces de insteres de la pagina -->
+                <span class="footer__title">Latitud 10</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="nosotros.html" class="footer__link">Nosotros</a></li>
+                    <li class="footer__item"><a href="destinos.html" class="footer__link">Destinos</a></li>
+                    <li class="footer__item"><a href="contacto.html" class="footer__link">Contacto</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer__section">
+                <span class="footer__title">Enlaces de interés</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="login.html" class="footer__link">Cuenta</a></li>
+                    <li class="footer__item"><a href="registro.html" class="footer__link">Registrate</a></li>
+                    <li class="footer__item"><a href="reservas.html" class="footer__link">Reservas</a></li>
+                </ul>
+
+            </div>
+            <!-- seccion de Iconos de redes sociales con enlaces a las respectivas paginas de cada red social -->
+
+            <div class="footer__section">
+
+                <span class="footer__title">Síguenos</span>
+
+                <ul class="footer__list--social">
+                    <li class="footer__item">
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener"
+                            aria-label="Enlace a Instagram" class="footer__link">
+                            <img src="images/InstagramLogo.svg" alt="Icono de Instagram" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://www.facebook.com/?locale=es_ES" target="_blank" rel="noopener"
+                            aria-label="Enlace a Facebook" class="footer__link">
+                            <img src="images/FacebookLogo.svg" alt="Icono de Facebook" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Enlace a Twitter"
+                            class="footer__link">
+                            <img src="images/XLogo.svg" alt="Icono de Twitter" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+
+                        <a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="Enlace a TikTok"
+                            class="footer__link">
+                            <img src="images/TiktokLogo.svg" alt="Icono de TikTok" class="footer__icon">
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="footer__bottom">
+            <p class="footer__copyright">Copyright © 2026 Latitud 10. Todos los derechos reservados.</p>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

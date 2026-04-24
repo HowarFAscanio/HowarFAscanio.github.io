@@ -1,0 +1,644 @@
+<!-- 
+En este codigo HTML se muestra la estructura de la pagina de destino
+cuenta con una estructura: 
+- Header (logo, menu de navegacion y boton de inicio de sesion)
+- Barra de busqueda fija 
+- Submenu fijo para facilitar la navegacion por la pagina
+- Banner principal con titulo, descripcion y boton de llamada a la accion
+- Secciones de destinos con parallax y cards 
+- Galeria de videos al final.
+- Pie de pagina
+-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Latitud 10</title>
+    <link rel='icon' type='image/x-icon' href='images/isotipolatitud.svg'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' href='css/main.css'>
+    <script src='js/main.js' defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <!-- Seccion del logo y header de la pagina, con el menu de navegacion y el boton de inicio de sesion -->
+        <div class="header__logo">
+            <img src="images/logo.png" alt="Latitud 10" class="header__logo-img">
+        </div>
+
+        <nav class="header__nav menu">
+            <!-- menu hamburguesa -->
+            <input type="checkbox" id="menu-toggle" class="menu__checkbox">
+            <label for="menu-toggle" class="menu__btn">
+                <span class="menu__icon"></span>
+            </label>
+
+            <ul class="menu__list">
+                <li class="menu__item"><a class="menu__link menu__link--active" href='index.html'>INICIO</a></li>
+                <li class="menu__item"><a class="menu__link" href='nosotros.html'>NOSOTROS</a></li>
+                <li class="menu__item"><a class="menu__link" href='destinos.html'>DESTINOS</a></li>
+                <li class="menu__item"><a class="menu__link" href='reservas.html'>RESERVAS</a></li>
+                <li class="menu__item"><a class="menu__link" href='contacto.html'>CONTACTO</a></li>
+                <li class="menu__item">
+
+                    <!-- boton de llamada a la accion para iniciar sesion con un mejor estilo visual a la pagina con CSS -->
+                    <a class="menu__link menu__link--button" href="login.html">INICIAR SESIÓN</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!--  banner de la pagina de reservas que asu vez es publicidad para atrer a otros destinos a los vitantes
+        - Efecto de aparecer letras como si fuera una maquina de escribir -->
+        <div class="banner__destinos">
+            <div class="banner__filter">
+                <div class="banner__container">
+                    <article class="banner__content">
+                        <h1 class="banner__title">Visita Los Cayos</h1>
+                        <p class="banner__description">Parque Nacional Morrocoy, archipiélagos de ensueño caribeño.</p>
+                        <a href="destinos.html#playas" class="banner__button">Ver más</a>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="sticky-bar">
+            <!-- Submenu fijo con buscador para facilitar la navegacion por la pagina -->
+            <nav class="sticky-bar__nav submenu">
+                <ul class="submenu__list">
+                    <li class="menu__item"><a class="menu__link" href='#destacados'>Destacados</a></li>
+                    <li class="menu__item"><a class="menu__link" href='#ayuda'>Preguntas</a></li>
+                    <li class="menu__item"><a class="menu__link" href='#excursiones'>Excursiones</a></li>
+                    <li class="menu__item"><a class="menu__link" href='#galeria'>Galería</a></li>
+                </ul>
+            </nav>
+
+            <!-- Buscador fijo en la parte superior de la pagina -->
+
+            <div class="sticky-bar__search search">
+
+                <!-- input con atributo placeholder para dar una pista al usuario de lo que debe ingresar en el campo de
+                    busqueda -->
+
+                <form class="search__form" id="buscador" action="destinos.html" method="get">
+                    <div class="search__field">
+                        <label class="search__label" for="buscador-destino">Destino</label>
+                        <input class="search__input" type="search" placeholder="Buscar destino..." id="buscador-destino"
+                            name="destino">
+                    </div>
+
+                    <!-- Selector para el punto de recogida con atributo Required permite que se llene el campo 
+                    y no se envíe la busqueda sin el -->
+
+                    <div class="search__field">
+                        <label for="punto-de-recogida" class="search__label">Punto de recogida</label>
+                        <select id="punto-de-recogida" name="punto-de-recogida" class="search__input" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="aeropuerto">Aeropuerto Local</option>
+                            <option value="hotel">Hotel</option>
+                            <option value="avenida-venezuela">Avenida Venezuela (Edo. Lara)</option>
+                        </select>
+                    </div>
+
+                    <!-- type="date" para seleccionar la fecha de la reserva  -->
+
+                    <div class="search__field">
+                        <label class="search__label" for="fecha">Fecha</label>
+                        <input class="search__input search__input--date" type="date" id="fecha" name="fecha">
+                    </div>
+                    <!-- Boton de busqueda para realizar la busqueda-->
+
+                    <button class="search__button" type="submit">Buscar</button>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- Seccion de destinos que ofrece la pagina -->
+
+        <section class="destinos">
+            <div class="destinos__poster">
+                <h2 class="destinos__subtitulo">¿Que destinos Prefieres?</h2>
+                <p class="destinos__parrafo">Elige tu próximo destino de ensueño entre nuestra extraordinaria
+                    selección. Relájate en nuestras hermosas playas de aguas cristalinas, vive la libertad en los
+                    majestuosos llanos con vistas infinitas, sumérgete en la exuberancia de la selva tropical llena
+                    de vida y aventura, o conquista las imponentes montañas que tocan el cielo. Cada destino te
+                    ofrece una experiencia única e inolvidable. ¿Cuál será tu próxima aventura?</p>
+            </div>
+
+
+        </section>
+        <!-- 
+        SECTION PLAYAS  contiene
+        - parallax
+        - card de contenido en grid
+        -liniea animada para dar un estilo para separar diferentes secciones
+        -->
+        <!-- Parallax para crear un efecto de profundidad entre las secciones de la pagina, con una imagen relacionada a cada seccion. -->
+        <div class="parallax parallax--mitad"></div>
+
+        <div class="destinos">
+            <section class="destinos__poster">
+                <h2 class="destinos__subtitulo" id="playas">Playas Paradisíacas</h2>
+                <p class="destinos__parrafo">Descubre las playas paradisíacas de Venezuela con arenas blancas y aguas
+                    cristalinas. Sumérgete en Los Roques, explora los Cayos del Morrocoy, relájate en Paria y disfruta
+                    de la calidez caribeña. Cada destino ofrece experiencias únicas: buceo, senderismo costero y la
+                    mejor hospitalidad venezolana.</p>
+                <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+                <div class="destinos__linea"></div>
+                <!-- cree una grid para las card de los destinos dandole un estilo distribuido en el espacio -->
+                <div class="destinos__grid">
+                    <section class="destinos__card">
+                        <h3 class="destinos__subtitulo">Playas y Cayos</h3>
+                        <p class="destinos__parrafo">Descubre nuestras playas venezolanas exclusivas. En Latitud 10
+                            ofrecemos acceso a los
+                            destinos más paradisíacos del Caribe: arenas blancas, arrecifes de coral y aguas
+                            cristalinas. Elige con nosotros y vive experiencias inolvidables con seguridad, comodidad y
+                            la mejor atención personalizada.</p>
+                    </section>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/cayo3.webp" type="image/webp">
+                            <img src="images/cayo3.jpg" alt="cayos" class="destinos__img" loading="lazy"
+                                title="Cayo Sombrero" aria-label="Cayo Sombrero">
+                        </picture>
+                        <h3 class="destinos__titulo">Cayo Sombrero</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/14.webp" type="image/webp">
+                            <img src="images/14.jpg" alt="Peninsula de Paria" class="destinos__img" loading="lazy"
+                                title="Peninsula de Paria" aria-label="Peninsula de Paria">
+                        </picture>
+                        <h3 class="destinos__titulo">Península de Paria</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/15.webp" type="image/webp">
+                            <img src="images/15.jpg" alt="Rio Caribe " class="destinos__img" loading="lazy"
+                                title="Rio Caribe " aria-label="Rio Caribe ">
+                        </picture>
+                        <h3 class="destinos__titulo">Rio Caribe Paria</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/6516.webp" type="image/webp">
+                            <img src="images/6516.jpg" alt="Los Roques" class="destinos__img" loading="lazy"
+                                title="Los Roques" aria-label="Los Roques">
+                        </picture>
+                        <h3 class="destinos__titulo">Los Roques</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/6517.webp" type="image/webp">
+                            <img src="images/6517.jpg" alt="Archipielago de Los Roques" class="destinos__img"
+                                loading="lazy" title="Archipielago de Los Roques"
+                                aria-label="Archipielago de Los Roques">
+                        </picture>
+                        <h3 class="destinos__titulo">Archipielago de Los Roques</h3>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <!--
+        SECTION SELVA contiene
+        - parallax
+        - card de contenido en grid
+        -liniea animada para dar un estilo para separar diferentes secciones
+        -->
+        <!-- Parallax para crear un efecto de profundidad entre las secciones de la pagina, con una imagen relacionada a cada seccion. -->
+        <div class="parallax parallax--inicio"></div>
+
+        <div class="destinos">
+            <section class="destinos__poster">
+                <h2 class="destinos__subtitulo" id="selva">Selva Amazonica</h2>
+                <p class="destinos__parrafo">Adéntrate en la majestuosa Selva Amazónica de Venezuela, donde la
+                    naturaleza revela sus secretos más antiguos y preservados. En el Parque Nacional Canaima, contempla
+                    el impresionante Salto Ángel, la cascada más alta del mundo, que cae desde más de 979 metros en un
+                    espectáculo de agua y bruma que te transporta a los orígenes del planeta. Explora el Parque Nacional
+                    Roraima, donde los míticos tepuyes se alzan como guardianes pétreos de un mundo primigenio,
+                    ofreciendo una biodiversidad única de flora y fauna salvaje que ha permanecido intacta durante
+                    millones de años. Camina entre helechos gigantes, observa jaguares, anacondas y delfines de río
+                    mientras respiras el aire puro de la selva virgen. Descubre la conexión espiritual de los pueblos
+                    indígenas, guardianes ancestrales de esta tierra sagrada que nos transporta a los orígenes de la
+                    vida misma. Cada rincón de la Selva Amazónica es un viaje en el tiempo, donde la naturaleza salvaje
+                    y la esencia primordial de Venezuela se encuentran en su forma más pura e inalterada. Elige esta
+                    aventura única y conéctate con las raíces de nuestro planeta.</p>
+
+                <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+                <div class="destinos__linea"></div>
+
+                <!-- cree una grid para las card de los destinos dandole un estilo distribuido en el espacio -->
+                <div class="destinos__grid">
+                    <section class="destinos__card">
+                        <h3 class="destinos__subtitulo">El salto Ángel y selva</h3>
+                        <p class="destinos__parrafo">Vive la magia de la Selva Amazónica salvaje y el espectáculo del
+                            Salto Ángel. Con Latitud 10 explora cascadas de 979 metros, fauna exótica y la naturaleza
+                            virgen de Venezuela. Descubre los tepuyes misteriosos y la conexión con pueblos indígenas
+                            ancestrales. Elige esta aventura única y transpórtate a los orígenes del planeta.</p>
+                    </section>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/riochurun1.webp" type="image/webp">
+                            <img src="images/riochurun1.jpg" alt="Rio Churun" class="destinos__img" loading="lazy"
+                                title="Rio Churun" aria-label="Rio Churun">
+                        </picture>
+                        <h3 class="destinos__titulo">Rio Churun</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/saltoelhacha.webp" type="image/webp">
+                            <img src="images/saltoelhacha.jpg" alt="Salto Hacha" class="destinos__img" loading="lazy"
+                                title="Salto Hacha" aria-label="Salto Hacha">
+                        </picture>
+                        <h3 class="destinos__titulo">Salto Hacha</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/pemon.webp" type="image/webp">
+                            <img src="images/pemon.jpg" alt="Herencia Pemona" class="destinos__img" loading="lazy"
+                                title="Herencia Pemona" aria-label="Herencia Pemona">
+                        </picture>
+                        <h3 class="destinos__titulo">Herencia Pemona</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/23.webp" type="image/webp">
+                            <img src="images/23.jpg" alt="vista del Salto Angel" class="destinos__img" loading="lazy"
+                                title="vista del Salto Angel" aria-label="vista del Salto Angel">
+                        </picture>
+                        <h3 class="destinos__titulo">vista del Salto Angel</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/riochurun2.webp" type="image/webp">
+                            <img src="images/riochurun2.jpg" alt="Vistas al Roraima" class="destinos__img"
+                                loading="lazy" title="Vistas al Roraima" aria-label="Vistas al Roraima">
+                        </picture>
+                        <h3 class="destinos__titulo">Vistas al Roraima</h3>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <!--
+         SECTION LLANOS contiene
+        - parallax
+        - card de contenido en grid
+        -liniea animada para dar un estilo para separar diferentes secciones
+        -->
+        <!-- Parallax para crear un efecto de profundidad entre las secciones de la pagina, con una imagen relacionada a cada seccion. -->
+        <div class="parallax parallax--final"></div>
+
+        <div class="destinos">
+            <section class="destinos__poster">
+                <h2 class="destinos__subtitulo" id="llanos">Llanos de Venezuela</h2>
+                <p class="destinos__parrafo">Descubre los infinitos llanos venezolanos, donde la naturaleza despliega su
+                    magia en vastas extensiones de verde y agua. Adéntrate en estos ecosistemas únicos donde los
+                    caimanes, maestros antiguos del agua, reposaban bajo el ardiente sol mientras nadan majestuosamente
+                    en ríos y lagunas, guardianes silenciosos de una tierra primigenia. Observa a los chigüires,
+                    conocidos como capibaras, los roedores más grandes del planeta, pastando en manadas a orillas de los
+                    caños, criaturas pacíficas que conviven en armonía con el entorno selvático. Testigo de la
+                    biodiversidad más espectacular: anacondas que serpentean entre las aguas, jaguares acechando en la
+                    sombra, y aves exóticas que colorean el cielo. Pero lo verdaderamente sublime son los atardeceres de
+                    los llanos, donde el firmamento se transforma en un lienzo de fuego, naranjas ardientes, púrpuras
+                    profundos y oros radiantes reflejados en las aguas tranquilas, creando un espectáculo visual que
+                    toca el alma. Cada puesta de sol en los llanos es una sinfonía de colores que despide el día con
+                    grandilocuencia, mientras la fauna nocturna despierta en el crepúsculo. Viaja con Latitud 10 y
+                    experimenta la majestuosidad salvaje de los llanos, donde la naturaleza brinda sus atardeceres más
+                    espléndidos y sus encuentros más ineludibles con la vida silvestre venezolana en su estado más puro.
+                </p>
+                <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+                <div class="destinos__linea"></div>
+                <!-- cree una grid para las card de los destinos dandole un estilo distribuido en el espacio -->
+                <div class="destinos__grid">
+                    <section class="destinos__card">
+                        <h3 class="destinos__subtitulo">Llanuras Venezolanas</h3>
+                        <p class="destinos__parrafo">Explora el Delta del Orinoco con Latitud 10. Descubre sus aguas
+                            caudalosas y ecosistemas únicos donde la biodiversidad despliega su esplendor. Observa
+                            delfines de río, aves migratorias y la grandeza de la naturaleza venezolana en su estado más
+                            puro.</p>
+                    </section>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/6527.webp" type="image/webp">
+                            <img src="images/6527.jpg" alt="Rio Delta" class="destinos__img" loading="lazy"
+                                title="Rio Delta" aria-label="Rio Delta">
+                        </picture>
+                        <h3 class="destinos__titulo">Rio Delta</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/IMG_6525.webp" type="image/webp">
+                            <img src="images/IMG_6525.jpg" alt="Atardecer en el Delta del Orinoco" class="destinos__img"
+                                loading="lazy" title="Atardecer en el Delta del Orinoco"
+                                aria-label="Atardecer en el Delta del Orinoco">
+                        </picture>
+                        <h3 class="destinos__titulo">Atardecer en el Delta</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/IMG_6526.webp" type="image/webp">
+                            <img src="images/IMG_6526.jpg" alt="Rio Carrao" class="destinos__img" loading="lazy"
+                                title="Rio Carrao" aria-label="Rio Carrao">
+                        </picture>
+                        <h3 class="destinos__titulo">Rio Carrao</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/6521.webp" type="image/webp">
+                            <img src="images/6521.jpg" alt="Sabana Inundada" class="destinos__img" loading="lazy"
+                                title="Sabana Inundada" aria-label="Sabana Inundada">
+                        </picture>
+                        <h3 class="destinos__titulo">Sabana Inundada</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/IMG_6530.webp" type="image/webp">
+                            <img src="images/IMG_6530.jpg" alt="Rio Delta" class="destinos__img" loading="lazy"
+                                title="Rio Delta" aria-label="Rio Delta">
+                        </picture>
+                        <h3 class="destinos__titulo">Rio Delta</h3>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- 
+        SECTION MONTAÑAS contiene 
+        - parallax
+        - card de contenido en grid
+        -liniea animada para dar un estilo para separar diferentes secciones
+        -->
+        <!-- Parallax para crear un efecto de profundidad entre las secciones de la pagina, con una imagen relacionada a cada seccion. -->
+        <div class="parallax parallax--final"></div>
+
+        <div class="destinos">
+            <section class="destinos__poster">
+                <h2 class="destinos__subtitulo" id="senderismo">Senderismo y Motañas</h2>
+                <p class="destinos__parrafo">Embárcate en un senderismo inolvidable por los tesoros naturales de Caracas
+                    con Latitud 10. Comienza tu aventura en el fresco Pozo La Olla, donde las aguas cristalinas invitan
+                    al descanso y la contemplación en medio de una exuberante vegetación tropical. Prosigue hacia la
+                    majestuosa Cascada El Vino, un espectáculo de agua pura que desciende entre rocas milenarias,
+                    creando piscinas naturales donde podrás refrescarte bajo el cálido sol caraqueño. Recorre senderos
+                    envueltos en la biodiversidad de la cordillera, observando flora endémica y avifauna colorida que
+                    habita estos parajes. Finalmente, conquista la cúspide del Ávila, la montaña icónica de Caracas,
+                    donde a 2.159 metros de altura se despliega una vista panorámica incomparable de la ciudad y el mar
+                    Caribe. En la cumbre, símbolo de reto y libertad, experimentarás la majestuosidad de los Andes
+                    venezolanos. Cada paso del camino te acerca más a la esencia de la naturaleza caraqueña, donde la
+                    montaña, el agua y el cielo convergen en una armonía perfecta. Viaja con Latitud 10 y conquista
+                    estos senderos legendarios que definen la identidad natural de Caracas, creando recuerdos que
+                    perdurarán en tu espíritu aventurero.
+                </p>
+                <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+                <div class="destinos__linea"></div>
+                <!-- cree una grid para las card de los destinos dandole un estilo distribuido en el espacio -->
+                <div class="destinos__grid">
+                    <section class="destinos__card">
+                        <h3 class="destinos__subtitulo">Senderismo de Aventura</h3>
+                        <p class="destinos__parrafo">¡Únete a nosotros en una aventura de senderismo por los destinos
+                            más destacados de Venezuela! Desde el majestuoso Ávila hasta el fascinante Delta del
+                            Orinoco, descubre la naturaleza en su máxima expresión con Latitud 10.</p>
+                    </section>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/laolla1.webp" type="image/webp">
+                            <img src="images/laolla1.jpg" alt="pozo la olla" class="destinos__img" loading="lazy"
+                                title="Pozo La Olla" aria-label="Pozo La Olla">
+                        </picture>
+                        <h3 class="destinos__titulo">Pozo La Olla</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/vino3.webp" type="image/webp">
+                            <img src="images/vino3.jpg" alt="cascada" class="destinos__img" loading="lazy"
+                                title="Cascada del Vino" aria-label="Cascada del Vino">
+                        </picture>
+                        <h3 class="destinos__titulo">Cascada del Vino</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/IMG_6532.webp" type="image/webp">
+                            <img src="images/IMG_6532.jpg" alt="Cumbre en el Ávila" class="destinos__img" loading="lazy"
+                                title="Cumbre en el Ávila" aria-label="Cumbre en el Ávila">
+                        </picture>
+                        <h3 class="destinos__titulo">Cumbre en el Ávila</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/laolla3.webp" type="image/webp">
+                            <img src="images/laolla3.jpg" alt="Sendero" class="destinos__img" loading="lazy"
+                                title="Sendero" aria-label="Sendero">
+                        </picture>
+                        <h3 class="destinos__titulo">Sendero</h3>
+                    </div>
+
+                    <div class="destinos__card">
+                        <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
+                        <picture>
+                            <source srcset="images/paisaje.webp" type="image/webp">
+                            <img src="images/paisaje.jpg" alt="Paisaje" class="destinos__img" loading="lazy"
+                                title="Paisaje" aria-label="Paisaje">
+                        </picture>
+                        <h3 class="destinos__titulo">Paisaje</h3>
+                    </div>
+
+                </div>
+
+                <!-- 
+                Lightbox que da el efecto de ampliar la imagen al hacer click
+                - coloca el fondo oscuro resaltando la imagen 
+                -->
+                <div id="lightbox">
+                    <!-- El backdrop es el fondo oscuro -->
+                    <div id="lightbox-backdrop"></div>
+                    <!-- El content es el contenedor de la imagen ampliada y el boton de cerrar -->
+                    <div id="content">
+                        <!-- El boton de cerrar con una X -->
+                        <span id="lightbox-close">&times;</span>
+                        <!-- me generaba un error de src vacio y la solucion fue
+                        (data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==) para evitar ese error,
+                        el src se actualiza con la imagen seleccionada en el script de main.js -->
+                        <img id="lightbox-image" alt="lightbox image"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <!-- Expericcias en los destinos 
+        - videos con atributos para mejorar la experiencia del usuario entre CSS y JS
+        -->
+        <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+        <div class="destinos__linea"></div>
+        <!-- Grid para mostrar los videos teniendo una estetica mas ordenada y limpia -->
+        <div class="videos__galeria">
+            <h3 class="destinos__subtitulo">Experiencias en los destinos</h3>
+            <!-- Etiqueta video con atributos para mejorar la experiencia del usuario entre CSS y JS -->
+            <div class="videos__grid">
+                <div class="videos__card">
+                    <video loop muted playsinline controls class="videos__video" title="Video entre playas y montañas"
+                        aria-label="Video entre playas y montañas ">
+                        <source src="videos/entreplayasmontañas.webm" type="video/webm">
+                        <source src="videos/entreplayasmontañas.mp4" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                </div>
+
+                <!-- Etiqueta video con atributos para mejorar la experiencia del usuario entre CSS y JS -->
+                <div class="videos__card">
+                    <video loop muted playsinline class="videos__video" title="parque nacional Canaima" controls
+                        aria-label="parque nacional Canaima ">
+                        <source src="videos/video1.webm" type="video/webm">
+                        <source src="videos/video1.mp4" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                </div>
+
+                <!-- Etiqueta video con atributos para mejorar la experiencia del usuario entre CSS y JS -->
+                <div class="videos__card">
+                    <video loop muted playsinline class="videos__video" title="Video de los llanos" controls
+                        aria-label="Video de los llanos">
+                        <source src="videos/video3.webm" type="video/webm">
+                        <source src="videos/video3.mp4" type="video/mp4">
+                        Tu navegador no soporta la etiqueta de video.
+                    </video>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 
+    Pie de pagina 
+    - Enlaces de interes pagina para el usario
+    - Iconos  SVG de redes sociales
+    - Enlaces a las respectivas paginas de cada red social
+    -->
+    <footer class="footer">
+
+        <div class="footer__container">
+            <div class="footer__section">
+                <!-- Enlaces de insteres de la pagina -->
+                <span class="footer__title">Latitud 10</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="nosotros.html" class="footer__link">Nosotros</a></li>
+                    <li class="footer__item"><a href="destinos.html" class="footer__link">Destinos</a></li>
+                    <li class="footer__item"><a href="contacto.html" class="footer__link">Contacto</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer__section">
+                <span class="footer__title">Enlaces de interés</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="login.html" class="footer__link">Cuenta</a></li>
+                    <li class="footer__item"><a href="registro.html" class="footer__link">Registrate</a></li>
+                    <li class="footer__item"><a href="reservas.html" class="footer__link">Reservas</a></li>
+                </ul>
+
+            </div>
+            <!-- seccion de Iconos de redes sociales con enlaces a las respectivas paginas de cada red social -->
+
+            <div class="footer__section">
+
+                <span class="footer__title">Síguenos</span>
+
+                <ul class="footer__list--social">
+                    <li class="footer__item">
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener"
+                            aria-label="Enlace a Instagram" class="footer__link">
+                            <img src="images/InstagramLogo.svg" alt="Icono de Instagram" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://www.facebook.com/?locale=es_ES" target="_blank" rel="noopener"
+                            aria-label="Enlace a Facebook" class="footer__link">
+                            <img src="images/FacebookLogo.svg" alt="Icono de Facebook" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Enlace a Twitter"
+                            class="footer__link">
+                            <img src="images/XLogo.svg" alt="Icono de Twitter" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+
+                        <a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="Enlace a TikTok"
+                            class="footer__link">
+                            <img src="images/TiktokLogo.svg" alt="Icono de TikTok" class="footer__icon">
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="footer__bottom">
+
+            <p class="footer__copyright">Copyright © 2026 Latitud 10. Todos los derechos reservados.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

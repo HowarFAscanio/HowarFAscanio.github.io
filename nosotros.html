@@ -1,0 +1,285 @@
+<!-- 
+En este codigo HTML se muestra la estructura de la pagina de nosotros
+cuenta con una estructura: 
+- Header (logo, menu de navegacion y boton de inicio de sesion)
+- Banner principal con titulo, descripcion y boton de llamada a la accion
+- Seccion de informacion sobre la empresa con texto e imagenes
+- Secciones cards del equipo
+- Galeria de videos al final.
+- Pie de pagina
+-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Nosotros - Latitud 10</title>
+    <link rel='icon' type='image/x-icon' href='images/isotipolatitud.svg'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' href='css/main.css'>
+    <script src='js/main.js' defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <!-- Seccion del logo y header de la pagina, con el menu de navegacion y el boton de inicio de sesion -->
+        <picture class="header__logo">
+            <img src="images/logo.png" alt="Latitud 10" class="header__logo-img">
+        </picture>
+
+        <nav class="header__nav menu">
+            <!-- menu hamburguesa -->
+            <input type="checkbox" id="menu-toggle" class="menu__checkbox">
+
+            <label for="menu-toggle" class="menu__btn">
+                <span class="menu__icon"></span>
+            </label>
+
+            <ul class="menu__list">
+                <li class="menu__item"><a class="menu__link menu__link--active" href='index.html'>INICIO</a></li>
+                <li class="menu__item"><a class="menu__link" href='nosotros.html'>NOSOTROS</a></li>
+                <li class="menu__item"><a class="menu__link" href='destinos.html'>DESTINOS</a></li>
+                <li class="menu__item"><a class="menu__link" href='reservas.html'>RESERVAS</a></li>
+                <li class="menu__item"><a class="menu__link" href='contacto.html'>CONTACTO</a></li>
+                <li class="menu__item">
+
+                    <!-- boton de llamada a la accion para iniciar sesion con un mejor estilo visual a la pagina con CSS -->
+                    <a class="menu__link menu__link--button" href="login.html">INICIAR SESIÓN</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!--  banner de la pagina de reservas que asu vez es publicidad para atrer a otros destinos a los vitantes
+        - Efecto de aparecer letras como si fuera una maquina de escribir -->
+        <section class="banner__about">
+            <div class="banner__filter">
+                <div class="banner__container">
+                    <div class="banner__content">
+                        <h1 class="banner__title">Visita Los Roques</h1>
+                        <p class="banner__description">Descubre las maravillas naturales de Venezuela.</p>
+                        <a href="destinos.html#playas" class="banner__button">Ver más</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 
+        Secsion de como surgio la empresa, su historia con texto e imagenes
+        - Grid para organizar y dar un mejor estilo visual al texto e imagenes 
+        -->
+        <section class="about">
+            <h2 class="about__title">Sobre Nosotros</h2>
+            <p class="destinos__parrafo">Bienvenidos a Latitud 10, donde la geografía se encuentra con la aventura.
+                Somos una plataforma de turismo de aventura dedicada a conectar viajeros con las experiencias más
+                auténticas y emocionantes que ofrece Venezuela.</p>
+
+            <p class="destinos__parrafo">Con más de una década de experiencia en la industria, nuestro equipo
+                apasionado
+                trabaja incansablemente para diseñar itinerarios únicos que respetan la naturaleza, empoderan a las
+                comunidades locales y crean recuerdos indelibles. Descubre con nosotros los paisajes más extraordinarios
+                de Venezuela y vive experiencias inolvidables en la puerta de entrada a Suramérica.</p>
+
+            <!-- Div con imagen como background para dar un mejor estilo visual a la pagina
+            - Uso Propiedad: background-image para colocar la imagen de fondo
+            - Uso Propiedad: background-size para ajustar el tamaño de la imagen al contenedor
+            - Background-size: cover; para ajustar el tamaño de la imagen al contenedor
+            -->
+            <div class="about__grid">
+                <div class="about__grid-item">
+                    <div class="about__image">
+                    </div>
+                </div>
+
+                <div class="about__grid-item">
+                    <h3 class="about__subtitulo">Historia</h3>
+                    <p class="destinos__parrafo">Latitud 10 no es solo un nombre; <strong>es nuestra ubicación
+                            exacta en el mundo.</strong> El paralelo 10° Norte cruza el corazón de Venezuela, definiendo
+                        nuestro
+                        clima de eterna primavera, nuestra luz vibrante y esa calidez que solo se encuentra en la puerta
+                        de entrada a
+                        Suramérica. Nacimos de la pasión por nuestra tierra y del deseo de convertirnos en la brújula de
+                        quienes buscan descubrir un país que lo tiene todo. Somos el punto de encuentro donde la
+                        precisión geográfica se une con la magia de lo inesperado.</p>
+                </div>
+
+                <div class="about__grid-item">
+                    <h3 class="about__subtitulo">¿De dónde venimos?</h3>
+                    <p class="destinos__parrafo">La idea de Latitud 10 surgió mirando el mapa.
+                        Notamos que, aunque Venezuela es un mosaico de paisajes inabarcables, existe una línea invisible
+                        que nos une a todos. Quisimos crear una plataforma que funcionara como una coordenada de
+                        confianza:
+                        un lugar donde el viajero no solo encuentra destinos, sino experiencias auténticas diseñadas
+                        desde
+                        el onocimiento profundo de nuestro territorio.</p>
+                </div>
+
+                <div class="about__grid-item">
+                    <div class="about__image">
+                    </div>
+                </div>
+
+                <div class="about__grid-item">
+                    <div class="about__image">
+                    </div>
+                </div>
+
+                <div class="about__grid-item">
+                    <h3 class="about__subtitulo">Nuestro Universo</h3>
+                    <p class="destinos__parrafo">Cuatro Mundos en un Solo Destino. En Latitud
+                        10, te invitamos a navegar por la diversidad más extrema del trópico a través de nuestros cuatro
+                        pilares: El Azul de nuestras Costas, la Cumbre de nuestras Montañas, la Eternidad de la Selva y
+                        el
+                        Horizonte de los Llanos. Nuestra misión es ser tu guía en la exploración de Venezuela. Queremos
+                        que cada viajero
+                        que conecte con Latitud 10 descubra que el paraíso no es un concepto abstracto, sino una
+                        coordenada
+                        real. Bienvenido a Latitud 10. Tu aventura comienza en el punto exacto del mapa.</p>
+                </div>
+
+            </div>
+        </section>
+        <!-- 
+        Seccion de informacion sobre integrantes en unas cards con texto e imagenes 
+        -->
+        <article class="team">
+            <h2 class="team__titulo">Nuestro Equipo</h2>
+            <div class="team__contenedor">
+
+                <div class="team__card card">
+                    <div class="card__imagen">
+                    </div>
+
+                    <h3 class="card__name">Cynthia Ascanio</h3>
+                    <p class="card__role">Fundadora y Directora General</p>
+                    <p class="card__descripcion">Es graduada en turismo con gran amor por la aventura y los animales.
+                        Posee experiencia en logística y organización de rutas de aventuras, vasto conocimiento en la
+                        flora y fauna y ecosistema de Venezuela. Experta en planificación estratégica y desarrollo de
+                        destinos turísticos.</p>
+                </div>
+
+                <div class="team__card card">
+                    <div class="card__imagen">
+                    </div>
+
+                    <h3 class="card__name">Jose Rodriguez</h3>
+                    <p class="card__role">Guía de Aventuras</p>
+                    <p class="card__descripcion">Experto en logística y gestión de viajes con amplia experiencia en
+                        coordinación de expediciones y manejo de recursos en terreno. Especialista en seguridad
+                        operacional y gestión de riesgos en actividades de aventura. Competente en planificación de
+                        itinerarios y control de calidad en servicios turísticos.</p>
+                </div>
+
+                <div class="team__card card">
+                    <div class="card__imagen">
+                    </div>
+
+                    <h3 class="card__name">Josefina Castro</h3>
+                    <p class="card__role">Asistente de Marketing</p>
+                    <p class="card__descripcion">Apasionada por la naturaleza y la cultura venezolana con especialidad
+                        en gestión de redes sociales y promoción digital de destinos turísticos. Competente en
+                        estrategias de contenido y engagement en plataformas digitales. Experiencia en campañas de
+                        turismo sostenible y comunicación digital.</p>
+                </div>
+
+                <div class="team__card card">
+                    <div class="card__imagen">
+                    </div>
+
+                    <h3 class="card__name">María López</h3>
+                    <p class="card__role">Fotógrafa y Diseñadora</p>
+                    <p class="card__descripcion">Apasionada por capturar la belleza natural de Venezuela a través de su
+                        lente, especialista en fotografía de fauna y paisajes extremos. Experta en edición de imagen y
+                        producción de contenido visual de alta calidad para marketing. Domina técnicas avanzadas de
+                        post-producción y diseño gráfico.</p>
+                </div>
+            </div>
+        </article>
+
+    </main>
+    
+    <!-- 
+    Pie de pagina 
+    - Enlaces de interes pagina para el usario
+    - Iconos  SVG de redes sociales
+    - Enlaces a las respectivas paginas de cada red social
+    -->
+    <footer class="footer">
+
+        <div class="footer__container">
+            <div class="footer__section">
+                <!-- Enlaces de insteres de la pagina -->
+                <span class="footer__title">Latitud 10</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="nosotros.html" class="footer__link">Nosotros</a></li>
+                    <li class="footer__item"><a href="destinos.html" class="footer__link">Destinos</a></li>
+                    <li class="footer__item"><a href="contacto.html" class="footer__link">Contacto</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer__section">
+                <span class="footer__title">Enlaces de interés</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="login.html" class="footer__link">Cuenta</a></li>
+                    <li class="footer__item"><a href="registro.html" class="footer__link">Registrate</a></li>
+                    <li class="footer__item"><a href="reservas.html" class="footer__link">Reservas</a></li>
+                </ul>
+
+            </div>
+            <!-- seccion de Iconos de redes sociales con enlaces a las respectivas paginas de cada red social -->
+
+            <div class="footer__section">
+
+                <span class="footer__title">Síguenos</span>
+
+                <ul class="footer__list--social">
+                    <li class="footer__item">
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener"
+                            aria-label="Enlace a Instagram" class="footer__link">
+                            <img src="images/InstagramLogo.svg" alt="Icono de Instagram" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://www.facebook.com/?locale=es_ES" target="_blank" rel="noopener"
+                            aria-label="Enlace a Facebook" class="footer__link">
+                            <img src="images/FacebookLogo.svg" alt="Icono de Facebook" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Enlace a Twitter"
+                            class="footer__link">
+                            <img src="images/XLogo.svg" alt="Icono de Twitter" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+
+                        <a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="Enlace a TikTok"
+                            class="footer__link">
+                            <img src="images/TiktokLogo.svg" alt="Icono de TikTok" class="footer__icon">
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="footer__bottom">
+
+            <p class="footer__copyright">Copyright © 2026 Latitud 10. Todos los derechos reservados.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,362 @@
+<!-- En este codigo HTML se muestra la estructura de la pagina de reservas
+cuenta con una estructura:
+- Header (logo, menu de navegacion y boton de inicio de sesion)
+- Banner principal con titulo, descripcion y boton de llamada a la accion
+- Barra de busqueda fija
+- formulario de reservas 
+-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Reservas - Latitud 10</title>
+    <link rel='icon' type='image/x-icon' href='images/isotipolatitud.svg'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' href='css/main.css'>
+    <script src='js/main.js' defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <!-- Seccion del logo y header de la pagina, con el menu de navegacion y el boton de inicio de sesion -->
+        <div class="header__logo">
+            <img src="images/logo.png" alt="Latitud 10" class="header__logo-img">
+        </div>
+        <!-- menu hamburguesa -->
+        <nav class="header__nav menu">
+
+            <input type="checkbox" id="menu-toggle" class="menu__checkbox">
+            <label for="menu-toggle" class="menu__btn">
+                <span class="menu__icon"></span>
+            </label>
+
+            <ul class="menu__list">
+                <li class="menu__item"><a class="menu__link menu__link--active" href='index.html'>INICIO</a></li>
+                <li class="menu__item"><a class="menu__link" href='nosotros.html'>NOSOTROS</a></li>
+                <li class="menu__item"><a class="menu__link" href='destinos.html'>DESTINOS</a></li>
+                <li class="menu__item"><a class="menu__link" href='reservas.html'>RESERVAS</a></li>
+                <li class="menu__item"><a class="menu__link" href='contacto.html'>CONTACTO</a></li>
+                <li class="menu__item">
+
+                    <!-- boton de llamada a la accion para iniciar sesion con un mejor estilo visual a la pagina con CSS -->
+                    <a class="menu__link menu__link--button" href="login.html">INICIAR SESIÓN</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!--  banner de la pagina de reservas que asu vez es publicidad para atrer a otros destinos a los vitantes
+        - Efecto de aparecer letras como si fuera una maquina de escribir -->
+        <section class="banner__reservas">
+            <div class="banner__filter">
+                <div class="banner__container">
+                    <div class="banner__content">
+                        <h1 class="banner__title">Los Llanos Venezolanos</h1>
+                        <p class="banner__description">Extensas llanuras de biodiversidad infinita, fauna silvestre y
+                            aventuras sin fin.</p>
+                        <a href="destinos.html#llanos" class="banner__button">Ver más</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Submenu fijo con buscador para facilitar la navegacion por la pagina -->
+        <div class="sticky-bar">
+            <nav class="sticky-bar__nav submenu">
+                <ul class="submenu__list">
+                    <li class="menu__item"><a class="menu__link" href='index.html#destacados'>Destacados</a></li>
+                    <li class="menu__item"><a class="menu__link" href='index.html#ayuda'>Preguntas</a></li>
+                    <li class="menu__item"><a class="menu__link" href='index.html#excursiones'>Excursiones</a></li>
+                    <li class="menu__item"><a class="menu__link" href='index.html#galeria'>Galería</a></li>
+                </ul>
+            </nav>
+            <!-- Buscador fijo en la parte superior de la pagina -->
+            <div class="sticky-bar__search search">
+                <form class="search__form" id="buscador" action="destinos.html" method="get">
+
+                    <div class="search__field">
+                        <label class="search__label" for="buscador-destino">Destino</label>
+                        <input class="search__input" type="search" placeholder="Buscar destino..." id="buscador-destino"
+                            name="destino">
+                    </div>
+                    <!-- Selector para el punto de recogida -->
+                    <div class="search__field">
+                        <label for="punto-de-recogida" class="search__label">Punto de recogida</label>
+                        <select id="punto-de-recogida" name="punto-de-recogida" class="search__input" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="aeropuerto">Aeropuerto Local</option>
+                            <option value="hotel">Hotel</option>
+                            <option value="avenida-venezuela">Avenida Venezuela (Edo. Lara)</option>
+                        </select>
+                    </div>
+                    <!-- type="date" para seleccionar la fecha de la reserva  -->
+                    <div class="search__field">
+                        <label class="search__label" for="fecha">Fecha</label>
+                        <input class="search__input search__input--date" type="date" id="fecha" name="fecha">
+                    </div>
+
+                    <button class="search__button" type="submit">Buscar</button>
+
+                </form>
+            </div>
+
+        </div>
+        <!-- Formulario de reservas 
+        -datos de la excursión o viaje
+        -->
+        <section class="reserve">
+            <h2 class="reserve__title">Reserva tu Excursión/Viaje</h2>
+            <p class="reserve__description">Completa el formulario a continuación para reservar tu excursión o viaje
+                con nosotros. Nuestro equipo confirmará tu reserva dentro de 24 horas.</p>
+
+            <form class="form" action="#" method="#">
+                <!-- Agrupa los campos del formulario -->
+                <fieldset class="form__fieldset">
+                    <!-- Título del campo con borde -->
+                    <legend class="form__legend">Datos de la Excursión/Viaje</legend>
+                    <div class="form__group">
+                        <!-- selector para elegir el tour que se desea reservar
+                        atributo required para que el campo sea obligatorio -->
+                        <label for="tour" class="form__label">Seleccione el Tour</label>
+                        <select id="tour" name="tour" class="form__select" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="salto-angel">Salto Ángel</option>
+                            <option value="orinoco">Río Orinoco</option>
+                            <option value="canaima">Parque Canaima</option>
+                            <option value="llanos">Llanos</option>
+                            <option value="paria">Peninsula de Paria</option>
+                            <option value="cascada-vino">Cascada del Vino</option>
+                            <option value="la-olla">La Olla</option>
+                            <option value="cayos">Cayos</option>
+                            <option value="senderismo">Senderismo</option>
+                        </select>
+                    </div>
+                    <!-- type="date" para seleccionar la fecha de la reserva  -->
+                    <div class="form__group">
+                        <label for="fecha-inicio" class="form__label">Fecha de inicio:</label>
+                        <input type="date" id="fecha-inicio" name="fecha-inicio" class="form__input" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="duracion" class="form__label">Duración</label>
+                        <input type="text" id="duracion" name="duracion" class="form__input" readonly
+                            placeholder="Se calcula automáticamente">
+                    </div>
+                    <!-- type="number" para seleccionar numero de adultos y niños 
+                     atributo min="1" para que el valor mínimo sea 1 -->
+                    <div class="form__group">
+                        <label for="adultos" class="form__label">Número de adultos</label>
+                        <input type="number" id="adultos" name="adultos" class="form__input" min="1" value="1" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="ninos" class="form__label">Número de niños</label>
+                        <input type="number" id="ninos" name="ninos" class="form__input" min="0" value="0">
+                    </div>
+
+                </fieldset>
+                <!-- seccion de informacion del cliente con campos para 
+                nombre, apellido, correo electronico, telefono y pais de origen 
+                -->
+                <!-- Agrupa los campos del formulario -->
+                <fieldset class="form__fieldset">
+                    <!-- Título del campo con borde -->
+                    <legend class="form__legend">Información del Cliente</legend>
+
+                    <div class="form__group">
+                        <label for="nombre" class="form__label">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" class="form__input" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="apellido" class="form__label">Apellidos</label>
+                        <input type="text" id="apellido" name="apellido" class="form__input" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="email" class="form__label">Correo electrónico</label>
+                        <input type="email" id="email" name="email" class="form__input" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="telefono" class="form__label">Teléfono de contacto</label>
+                        <input type="tel" id="telefono" name="telefono" class="form__input" required
+                            placeholder="+58 123 4567890" pattern="^\+[0-9]{1,4}[0-9]{6,14}$">
+                    </div>
+
+                    <div class="form__group">
+                        <label for="pais" class="form__label">País de origen</label>
+                        <input type="text" id="pais" name="pais" class="form__input" required>
+                    </div>
+
+                </fieldset>
+
+                <fieldset class="form__fieldset"> <!-- Agrupa los campos del formulario -->
+                    <legend class="form__legend">Preferencias y Detalles</legend><!-- Título del campo con borde -->
+
+                    <div class="form__group">
+                        <label for="punto-de-recogida-formulario" class="form__label">Punto de recogida</label>
+                        <select id="punto-de-recogida-formulario" name="punto-de-recogida" class="form__select"
+                            required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="aeropuerto">Aeropuerto Local</option>
+                            <option value="hotel">Hotel</option>
+                            <option value="avenida-venezuela">Avenida Venezuela (Edo. Lara)</option>
+                        </select>
+                    </div>
+
+                    <div class="form__group">
+
+                        <label class="form__label">¿Necesita transporte privado?:</label>
+                        <div class="form__radio">
+                            <input type="radio" id="transporte-si" name="transporte" value="si">
+                            <label for="transporte-si" class="formulario__label--radio">Sí</label>
+                            <input type="radio" id="transporte-no" name="transporte" value="no" checked>
+                            <label for="transporte-no" class="formulario__label--radio">No</label>
+                        </div>
+
+                    </div>
+                    <!-- Espacio de tytexto para inofrmacion adiconal  -->
+                    <div class="form__group">
+                        <label for="alergias" class="form__label">¿Alergias o necesidades dietéticas?:</label>
+                        <textarea id="alergias" name="alergias" class="form__textarea" rows="3"
+                            placeholder="Describa cualquier alergia o necesidad dietética"></textarea>
+                    </div>
+
+                    <div class="form__grup">
+                        <label for="notas" class="form__label">Notas adicionales:</label>
+                        <textarea id="notas" name="notas" class="form__textarea" rows="3"
+                            placeholder="Información adicional sobre su reserva"></textarea>
+                    </div>
+
+                </fieldset>
+
+                <fieldset class="form__fieldset"> <!-- Agrupa los campos del formulario -->
+                    <legend class="form__legend">Pago y Confirmación</legend> <!-- Título del campo con borde -->
+                    <!-- sumatoria segun destino y numero de personas que funciona con JS -->
+                    <div class="form__group">
+                        <label for="total" class="form__label">Total a pagar:</label>
+                        <input type="text" id="total" name="total" class="form__input form__input--readonly" readonly
+                            placeholder="$0.00">
+                    </div>
+
+                    <div class="form__group">
+                        <label for="metodo-pago" class="form__label">Método de pago:</label>
+                        <select id="metodo-pago" name="metodo-pago" class="form__select" required>
+                            <option value="">-- Seleccione una opción --</option>
+                            <option value="tarjeta">Tarjeta de Crédito/Débito</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="transferencia">Transferencia Bancaria</option>
+                        </select>
+                    </div>
+                    <!-- Checkbox para aceptar terminos y condiciones de la reserva -->
+                    <div class="form__group form__group--checkbox">
+                        <input type="checkbox" id="terminos" name="terminos" required>
+                        <label for="terminos" class="form__label--checkbox">Acepto los términos y
+                            condiciones</label>
+                    </div>
+
+                    <button class="form__button" type="submit">Confirmar Reserva</button>
+
+                </fieldset>
+
+            </form>
+        </section>
+        <!-- seccion de videos iframe -->
+
+        <div class="videos">
+            <!-- Codigo de inserción de video de vimeo -->
+            <iframe class="videos__iframe" title="vimeo-player"
+                src="https://player.vimeo.com/video/896855684?h=8767e80139" width="640" height="360" frameborder="0"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </main>
+    
+    <!-- 
+    Pie de pagina 
+    - Enlaces de interes pagina para el usario
+    - Iconos  SVG de redes sociales
+    - Enlaces a las respectivas paginas de cada red social
+    -->
+    <footer class="footer">
+
+        <div class="footer__container">
+            <div class="footer__section">
+                <!-- Enlaces de insteres de la pagina -->
+                <span class="footer__title">Latitud 10</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="nosotros.html" class="footer__link">Nosotros</a></li>
+                    <li class="footer__item"><a href="destinos.html" class="footer__link">Destinos</a></li>
+                    <li class="footer__item"><a href="contacto.html" class="footer__link">Contacto</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer__section">
+                <span class="footer__title">Enlaces de interés</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="login.html" class="footer__link">Cuenta</a></li>
+                    <li class="footer__item"><a href="registro.html" class="footer__link">Registrate</a></li>
+                    <li class="footer__item"><a href="reservas.html" class="footer__link">Reservas</a></li>
+                </ul>
+
+            </div>
+            <!-- seccion de Iconos de redes sociales con enlaces a las respectivas paginas de cada red social -->
+
+            <div class="footer__section">
+
+                <span class="footer__title">Síguenos</span>
+
+                <ul class="footer__list--social">
+                    <li class="footer__item">
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener"
+                            aria-label="Enlace a Instagram" class="footer__link">
+                            <img src="images/InstagramLogo.svg" alt="Icono de Instagram" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://www.facebook.com/?locale=es_ES" target="_blank" rel="noopener"
+                            aria-label="Enlace a Facebook" class="footer__link">
+                            <img src="images/FacebookLogo.svg" alt="Icono de Facebook" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Enlace a Twitter"
+                            class="footer__link">
+                            <img src="images/XLogo.svg" alt="Icono de Twitter" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+
+                        <a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="Enlace a TikTok"
+                            class="footer__link">
+                            <img src="images/TiktokLogo.svg" alt="Icono de TikTok" class="footer__icon">
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="footer__bottom">
+            <p class="footer__copyright">Copyright © 2026 Latitud 10. Todos los derechos reservados.</p>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

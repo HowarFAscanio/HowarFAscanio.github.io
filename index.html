@@ -1,0 +1,642 @@
+<!-- 
+En este codigo HTML se muestra la estructura de la pagina de inicio
+cuenta con una estructura: 
+- Header (logo, menu de navegacion y boton de inicio de sesion)
+- Barra de busqueda fija 
+- Submenu fijo para facilitar la navegacion por la pagina
+- Banner principal con titulo, descripcion y boton de llamada a la accion
+- Secciones de destinos con parallax y cards 
+- Galeria de videos al final.
+- Pie de pagina
+-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Latitud 10</title>
+    <link rel='icon' type='image/x-icon' href='images/isotipolatitud.svg'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' href='css/main.css'>
+    <script src='js/main.js' defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <!-- Seccion del logo y header de la pagina, con el menu de navegacion y el boton de inicio de sesion -->
+        <div class="header__logo">
+            <img src="images/logo.png" alt="Latitud 10" class="header__logo-img">
+        </div>
+
+        <nav class="header__nav menu">
+            <!-- menu hamburguesa -->
+            <input type="checkbox" id="menu-toggle" class="menu__checkbox">
+
+            <label for="menu-toggle" class="menu__btn">
+                <span class="menu__icon"></span>
+            </label>
+
+            <ul class="menu__list">
+                <li class="menu__item"><a class="menu__link menu__link--active" href='index.html'>INICIO</a></li>
+                <li class="menu__item"><a class="menu__link" href='nosotros.html'>NOSOTROS</a></li>
+                <li class="menu__item"><a class="menu__link" href='destinos.html'>DESTINOS</a></li>
+                <li class="menu__item"><a class="menu__link" href='reservas.html'>RESERVAS</a></li>
+                <li class="menu__item"><a class="menu__link" href='contacto.html'>CONTACTO</a></li>
+                <li class="menu__item">
+
+                    <!-- boton de llamada a la accion para iniciar sesion con un mejor estilo visual a la pagina con CSS -->
+                    <a class="menu__link menu__link--button" href="login.html">INICIAR SESIÓN</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!--  banner de la pagina de reservas que asu vez es publicidad para atrer a otros destinos a los vitantes
+        - Efecto de aparecer letras como si fuera una maquina de escribir -->
+        <div class="banner">
+            <div class="banner__filter">
+                <div class="banner__container">
+                    <div class="banner__content">
+                        <h1 class="banner__title">Visita Salto el Angel</h1>
+                        <p class="banner__description">(Kerepakupai Vená) una de las maravillas del mundo.</p>
+                        <a href="destinos.html#selva" class="banner__button">Ver más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sticky-bar">
+            <!-- Submenu fijo con buscador para facilitar la navegacion por la pagina -->
+            <nav class="sticky-bar__nav submenu">
+                <ul class="submenu__list">
+                    <li class="menu__item"><a class="menu__link" href='#destacados'>Destacados</a></li>
+                    <li class="menu__item"><a class="menu__link" href='#ayuda'>Preguntas</a></li>
+                    <li class="menu__item"><a class="menu__link" href='#excursiones'>Excursiones</a></li>
+                    <li class="menu__item"><a class="menu__link" href='#galeria'>Galería</a></li>
+                </ul>
+            </nav>
+
+            <!-- Buscador fijo en la parte superior de la pagina -->
+
+            <div class="sticky-bar__search search">
+
+                <!-- input con atributo placeholder para dar una pista al usuario de lo que debe ingresar en el campo de
+                    busqueda -->
+
+                <form class="search__form" id="buscador" action="destinos.html" method="get">
+                    <div class="search__field">
+                        <label class="search__label" for="buscador-destino">Destino</label>
+                        <input class="search__input" type="search" placeholder="Buscar destino..." id="buscador-destino"
+                            name="destino">
+                    </div>
+
+                    <!-- Selector para el punto de recogida con atributo Required permite que se llene el campo 
+                    y no se envíe la busqueda sin el -->
+
+                    <div class="search__field">
+                        <label for="punto-de-recogida" class="search__label">Punto de recogida</label>
+                        <select id="punto-de-recogida" name="punto-de-recogida" class="search__input" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="aeropuerto">Aeropuerto Local</option>
+                            <option value="hotel">Hotel</option>
+                            <option value="avenida-venezuela">Avenida Venezuela (Edo. Lara)</option>
+                        </select>
+                    </div>
+
+                    <!-- type="date" para seleccionar la fecha de la reserva  -->
+
+                    <div class="search__field">
+                        <label class="search__label" for="fecha">Fecha</label>
+                        <input class="search__input search__input--date" type="date" id="fecha" name="fecha">
+                    </div>
+
+                    <!-- Boton de busqueda para realizar la busqueda-->
+
+                    <button class="search__button" type="submit">Buscar</button>
+                </form>
+            </div>
+        </div>
+        <!-- 
+        Seccion invitando a conocer los destinos
+        - Destinos destacados para captar al cliente organizados en cards
+        - Parallax para dar un efecto de profundidad entre las secciones de la pagina, con una imagen relacionada a cada seccion
+        - Linea animada para dar un estilo para separar diferentes secciones
+        - Sección de ayuda con enlace insertado en texto para facilitar la navegación por la página
+        - Mas destinos organizados en cards con informacion detallada
+        - Galería de imagenes en un slider con animaciones para mostrar los destinos de una manera atractiva y dinamica
+        -->
+
+        <!-- Parallax para crear un efecto de profundidad entre las secciones de la pagina, con una imagen relacionada a cada seccion. -->
+        <div class="parallax parallax--inicio"></div>
+
+        <section class="destinos">
+            <div class="destinos__poster">
+                <h2 class="destinos__subtitulo" id="destacados">Explora nuestros destinos</h2>
+                <p class="destinos__parrafo">Descubre una amplia variedad de destinos turísticos en
+                    nuestro catálogo, diseñado para satisfacer todos los gustos y preferencias. Desde playas
+                    paradisíacas hasta montañas
+                    majestuosas, pasando por ciudades vibrantes y pueblos encantadores, tenemos el destino perfecto para
+                    cada tipo de
+                    viajero. Explora nuestras opciones y encuentra el lugar ideal para tu próxima aventura.</p>
+
+                <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+                <div class="destinos__linea"></div>
+
+                <!-- Card de destinos destacados con informacion detallada
+                - Boton de llamada a la accion para ver mas informacion sobre el destino, 
+                - Grid para dar un mejor estilo visual a la pagina. -->
+
+                <div class="galeria">
+                    <h2 class="destinos__subtitulo">Destinos destacados</h2>
+                    <div class="galeria__contenedor">
+
+                        <article class="galeria__item">
+                            <!-- imagen dentro de un div para hacer que tome todo el espacio que lo contiene y de ese border radius -->
+                            <div class="galeria__imagen"></div>
+                            <h3 class="galeria__titulo">Atardecer en los llanos</h3>
+                            <p class="galeria__descripcion">
+                                Presencia el espectáculo natural del cielo tiñéndose de colores cálidos sobre las
+                                extensas llanuras
+                                venezolanas. Una experiencia inolvidable de naturaleza pura.</p>
+                            <span class="galeria__precio">350 €</span>
+
+                            <!-- botton de llamada a la accion para ver mas informacion sobre el destino -->
+                            <a href="destinos.html#llanos" class="banner__button">Ver más</a>
+                        </article>
+
+                        <article class="galeria__item">
+                            <!-- imagen dentro de un div para hacer que tome todo el espacio que lo contiene y de ese border radius -->
+                            <div class="galeria__imagen"></div>
+                            <h3 class="galeria__titulo">Delta del Orinoco</h3>
+                            <p class="galeria__descripcion">
+                                Explora los caños y anales de este ecosistema único, donde se mezclan aguas fluviales y
+                                marinas. Avistamiento de
+                                delfines rosados, caimanes y aves exóticas.</p>
+                            <span class="galeria__precio">350 €</span>
+
+                            <!-- botton de llamada a la accion para ver mas informacion sobre el destino -->
+                            <a href="destinos.html#llanos" class="banner__button">Ver más</a>
+                        </article>
+
+                        <article class="galeria__item">
+                            <!-- imagen dentro de un div para hacer que tome todo el espacio que lo contiene y de ese border radius -->
+                            <div class="galeria__imagen"></div>
+                            <h3 class="galeria__titulo">Parque Nacional Canaima</h3>
+                            <p class="galeria__descripcion"> Disfruta de la selva amazónica. Vive una experiencia única
+                                en contacto con la
+                                naturaleza virgen, observando fauna y flora exótica exploras los ríos y senderos.</p>
+                            <span class="galeria__precio">1.200 €</span>
+
+                            <!-- botton de llamada a la accion para ver mas informacion sobre el destino -->
+                            <a href="destinos.html#selva" class="banner__button">Ver más</a>
+                        </article>
+
+                        <article class="galeria__item">
+                            <!-- imagen dentro de un div para hacer que tome todo el espacio que lo contiene y de ese border radius -->
+                            <div class="galeria__imagen"></div>
+                            <h3 class="galeria__titulo">Rio Caribe Paria</h3>
+                            <p class="galeria__descripcion">
+                                Disfruta de las playas y paisajes naturales de esta península venezolana. Una
+                                experiencia única en contacto con la naturaleza
+                                virgen, observando fauna y flora.</p>
+                            <span class="galeria__precio">120 €</span>
+
+                            <!-- botton de llamada a la accion para ver mas informacion sobre el destino -->
+                            <a href="destinos.html#playas" class="banner__button">Ver más</a>
+                        </article>
+
+                    </div>
+                </div>
+                <p class="destinos__parrafo">Cada destino es una invitación a vivir la aventura que siempre soñaste. Ya
+                    sea que prefieras destinos
+                    modernos, clásicos o exóticos, tenemos la opción perfecta para ti. Explora nuestras opciones y
+                    encuentra el destino ideal que se adapte a tus intereses y preferencias. Ya sea que busques una
+                    escapada relajante, una aventura emocionante o una experiencia cultural única, tenemos opciones para
+                    todos los gustos.</p>
+
+                <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+                <div class="destinos__linea"></div>
+
+            </div>
+        </section>
+        <!-- Enlace de navegación  en el texto con una animación  en linea al hacer scroll para captar la atención de los usuarios -->
+        <article class="destinos">
+            <div class="destinos__poster">
+                <h2 class="destinos__subtitulo" id="ayuda">¿Necesitas ayuda para elegir tu destino?</h2>
+                <p class="destinos__parrafo">Si tienes alguna pregunta o necesitas ayuda para elegir el
+                    destino ideal, no dudes en contactarnos. Estamos aquí para ayudarte a encontrar el lugar perfecto
+                    que se adapte a tus intereses y
+                    preferencias. <a class="destinos__enlace" href="contacto.html" target="_self">Contáctanos</a> ahora
+                    mismo para reservar tu experiencia y comenzar a planificar tu viaje soñado.
+                    Recuerda que estamos aquí para ayudarte en cada paso del proceso. </p>
+            </div>
+        </article>
+
+        <!-- Parallax para crear un efecto de profundidad entre las secciones de la pagina, con una imagen relacionada a cada seccion. -->
+        <div class="parallax parallax--mitad"></div>
+
+        <section class="destinos">
+            <div class="destinos__poster">
+                <h2 class="destinos__subtitulo" id="excursiones">¿Quieres descubrir más destinos?</h2>
+                <p class="destinos__parrafo">Explora nuestra amplia colección de destinos turísticos y encuentra el
+                    lugar perfecto para tu próxima aventura. Desde playas paradisíacas hasta montañas majestuosas,
+                    pasando por ciudades vibrantes y pueblos encantadores, tenemos el destino ideal para cada tipo de
+                    viajero. Ya sea que busques una escapada relajante, una aventura emocionante o una experiencia
+                    cultural única, tenemos opciones para todos los gustos. Explora nuestras opciones y encuentra el
+                    destino perfecto que se adapte a tus intereses y preferencias. Ya sea que prefieras destinos
+                    modernos, clásicos o exóticos, tenemos la opción perfecta para ti.</p>
+
+                <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+                <div class="destinos__linea"></div>
+
+                <div class="galeria">
+                    <h2 class="destinos__subtitulo">Excursiones</h2>
+                    <div class="galeria__contenedor">
+
+                        <article class="destinos__galeria galeria__item">
+                            <!-- imagen dentro de un div para hacer que tome todo el espacio que lo contiene y de ese border radius -->
+                            <div class="galeria__imagen"></div>
+                            <h3 class="galeria__titulo">Cascada del Vino</h3>
+                            <p class="galeria__descripcion">
+                                Ubicada en el Parque Nacional Dinira, Estado Lara. Un espectáculo
+                                natural del cielo tiñéndose de colores cálidos sobre las extensas montañas
+                                venezolanas. Experiencias inolvidables de naturaleza pura. Disfruta de emocionantes
+                                actividades como senderismo y acampada.</p>
+
+                            <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+                            <div class="destinos__linea"></div>
+
+                            <!-- Lista de servicios incluidos en el paquete con un icono 
+                            de check para dar un mejor estilo visual a la pagina  -->
+                            <ul class="paquete-lista">
+                                <li><strong>✓</strong> Transporte incluido</li>
+                                <li><strong>✓</strong> Guiaturía profesional</li>
+                                <li><strong>✓</strong> Kit de primeros auxilios</li>
+                                <li><strong>✓</strong> Snacks y bebidas</li>
+
+                                <!-- span de estrellas para mostrar la dificultad del paquete con un mejor estilo visual a la pagina con JS -->
+                                <li><strong>✓</strong> Dificultad: <span class="estrellas" data-rating="3"></span></li>
+                            </ul>
+                            <span class="galeria__precio">50 €</span>
+                            <a href="destinos.html#senderismo" class="banner__button">Ver más</a>
+                        </article>
+
+                        <article class="destinos__galeria galeria__item">
+                            <!-- imagen dentro de un div para hacer que tome todo el espacio que lo contiene y de ese border radius -->
+                            <div class="galeria__imagen"></div>
+                            <h3 class="galeria__titulo">Senderismo</h3>
+                            <p class="galeria__descripcion">
+                                Descubre el Parque Nacional Terepaima, sector La Mora. Recorre senderos a través de
+                                exuberante vegetación,
+                                observa la belleza de la flora y fauna autóctona, cascadas cristalinas y vistas
+                                panorámicas.
+                                Una aventura inmersiva en la naturaleza pura del estado Lara.</p>
+
+                            <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+                            <div class="destinos__linea"></div>
+
+                            <!-- Lista de servicios incluidos en el paquete con un icono 
+                            de check para dar un mejor estilo visual a la pagina  -->
+                            <ul class="paquete-lista">
+                                <li><strong>✓</strong> Transporte incluido</li>
+                                <li><strong>✓</strong> Guiaturía profesional</li>
+                                <li><strong>✓</strong> Kit de primeros auxilios</li>
+                                <li><strong>✓</strong> Snacks y bebidas</li>
+
+                                <!-- span de estrellas para mostrar la dificultad del paquete con un mejor estilo visual a la pagina con JS -->
+                                <li><strong>✓</strong> Dificultad: <span class="estrellas" data-rating="3"></span></li>
+                            </ul>
+                            <span class="galeria__precio">45 €</span>
+                            <a href="destinos.html#senderismo" class="banner__button">Ver más</a>
+                        </article>
+
+                        <article class="destinos__galeria galeria__item">
+                            <!-- imagen dentro de un div para hacer que tome todo el espacio que lo contiene y de ese border radius -->
+                            <div class="galeria__imagen"></div>
+                            <h3 class="galeria__titulo">La Olla</h3>
+                            <p class="galeria__descripcion">
+                                Senderismo hacia la majestuosa Cascada La Olla. Recorre senderos
+                                atravesando vegetación exuberante hasta alcanzar esta impresionante cascada
+                                de aguas cristalinas. Disfruta de piscinas naturales, bosques húmedos y
+                                vistas espectaculares en este paraíso oculto.</p>
+
+                            <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+                            <div class="destinos__linea"></div>
+
+                            <!-- Lista de servicios incluidos en el paquete con un icono 
+                            de check para dar un mejor estilo visual a la pagina  -->
+                            <ul class="paquete-lista">
+                                <li><strong>✓</strong> Transporte incluido</li>
+                                <li><strong>✓</strong> Guiaturía profesional</li>
+                                <li><strong>✓</strong> Kit de primeros auxilios</li>
+                                <li><strong>✓</strong> Snacks y bebidas</li>
+
+                                <!-- span de estrellas para mostrar la dificultad del paquete con un mejor estilo visual a la pagina con JS -->
+                                <li><strong>✓</strong> Dificultad: <span class="estrellas" data-rating="4"></span></li>
+                            </ul>
+                            <span class="galeria__precio">50 €</span>
+
+                            <!-- botton de llamada a la accion para ver mas informacion sobre el destino -->
+                            <a href="destinos.html#senderismo" class="banner__button">Ver más</a>
+                        </article>
+
+                        <article class="destinos__galeria galeria__item">
+                            <!-- imagen dentro de un div para hacer que tome todo el espacio que lo contiene y de ese border radius -->
+                            <div class="galeria__imagen"></div>
+                            <h3 class="galeria__titulo">Cayos Venezolanos</h3>
+                            <p class="galeria__descripcion">
+                                Cayos Venezolanos, playas paradisíacas ubicadas en el Parque Nacional Morrocoy. Una
+                                experiencia única en contacto con la naturaleza virgen, observando lo mejor de la fauna,
+                                flora y ríos. Disfruta del viajes en lancha hacia estos paraísos del mar caribe al
+                                atardecer. </p>
+
+                            <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
+                            <div class="destinos__linea"></div>
+
+                            <!-- Lista de servicios incluidos en el paquete con un icono 
+                            de check para dar un mejor estilo visual a la pagina  -->
+                            <ul class="paquete-lista">
+                                <li><strong>✓</strong> Transporte incluido</li>
+                                <li><strong>✓</strong> Guiaturía profesional</li>
+                                <li><strong>✓</strong> Kit de primeros auxilios</li>
+                                <li><strong>✓</strong> Snacks y bebidas</li>
+
+                                <!-- span de estrellas para mostrar la dificultad del paquete con un mejor estilo visual a la pagina con JS -->
+                                <li><strong>✓</strong> Dificultad: <span class="estrellas" data-rating="2"></span></li>
+                            </ul>
+                            <span class="galeria__precio">120 €</span>
+
+                            <!-- botton de llamada a la accion para ver mas informacion sobre el destino -->
+                            <a href="destinos.html#playas" class="banner__button">Ver más</a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parallax para crear un efecto de profundidad entre las secciones de la pagina, con una imagen relacionada a cada seccion. -->
+        <div class="parallax parallax--final"></div>
+
+        <!-- Secsion de galeria de imagenes
+        Slider con animaciones para mostrar los destinos de una manera atractiva y dinamica
+        - Enlace en el texto con un scroll de linea que crece para catar la atencion de los usuarios -->
+        <section class="destinos">
+            <div class="destinos__poster">
+                <h3 class="destinos__subtitulo" id="galeria">Galería de nuestros destinos</h3>
+                <p class="destinos__parrafo">¡Bienvenido a la galería de los tesoros de Venezuela! Aquí encontrarás una
+                    colección de imágenes que capturan la magia de nuestros destinos espectaculares. Desde las
+                    majestuosas aguas del Salto Ángel hasta las playas cristalinas de los Cayos Venezolanos, cada rincón
+                    de nuestro país ofrece experiencias inolvidables. Recorre nuestras joyas naturales,
+                    admira los pueblos coloniales y siéntete atraído por la diversidad de paisajes que solo
+                    Venezuela puede ofrecer. Cada imagen es
+                    invitación a vivir la aventura que soñaste.<a class="destinos__enlace" href="reservas.html"
+                        target="_self">¡Inspírate y elige tu próximo destino hoy!</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Slider -->
+        <div class="slide">
+            <div class="slide-container">
+                <div class="slides__principal fade">
+
+                    <!-- Numero de imagen la cual se muestra en el slider para dar una mejor experiencia al usuario  -->
+                    <div class="numbertext">1 / 9</div>
+
+                    <!-- Atributo loading lazy para mejorar el rendimiento de la pagina al cargar las imagenes solo cuando se necesiten.
+                    - Atributo aria-label para mejorar la accesibilidad
+                    - Alt para describir la imagen en caso de que no se cargue o para usuarios con discapacidad visual, 
+                    seo y para mejorar la accesibilidad de la pagina
+                    - Atributo title  para mostrar nombre de la imagen al pasar el mouse -->
+                    <img class="item" src="images/23.jpg" alt="Vista del Salto el Angel"
+                        title="Vista del Salto el Angel" aria-label="Vista del Salto el Angel" loading="lazy">
+                    <div class="text">Vista del Salto el Angel</div>
+                </div>
+
+                <div class="slides__principal fade">
+
+                    <!-- Numero de imagen la cual se muestra en el slider para dar una mejor experiencia al usuario  -->
+                    <div class="numbertext">2 / 9</div>
+
+                    <!-- Atributo loading lazy para mejorar el rendimiento de la pagina al cargar las imagenes solo cuando se necesiten.
+                    - Atributo aria-label para mejorar la accesibilidad
+                    - Alt para describir la imagen en caso de que no se cargue o para usuarios con discapacidad visual, 
+                    seo y para mejorar la accesibilidad de la pagina
+                    - Atributo title  para mostrar nombre de la imagen al pasar el mouse -->
+                    <img class="item" src="./images/6520.webp" alt="Atardecer Llanero" title="Atardecer Llanero"
+                        aria-label="Atardecer Llanero" loading="lazy">
+                    <div class="text">Atardecer Llanero</div>
+                </div>
+
+                <div class="slides__principal fade">
+
+                    <!-- Numero de imagen la cual se muestra en el slider para dar una mejor experiencia al usuario  -->
+                    <div class="numbertext">3 / 9</div>
+
+                    <!-- Atributo loading lazy para mejorar el rendimiento de la pagina al cargar las imagenes solo cuando se necesiten.
+                    - Atributo aria-label para mejorar la accesibilidad
+                    - Alt para describir la imagen en caso de que no se cargue o para usuarios con discapacidad visual, 
+                    seo y para mejorar la accesibilidad de la pagina
+                    - Atributo title  para mostrar nombre de la imagen al pasar el mouse -->
+                    <img class="item" src="./images/6527.webp" alt="Rio Delta" title="Rio Delta" aria-label="Rio Delta"
+                        loading="lazy">
+                    <div class="text">Rio Delta</div>
+                </div>
+
+                <div class="slides__principal fade">
+
+                    <!-- Numero de imagen la cual se muestra en el slider para dar una mejor experiencia al usuario  -->
+                    <div class="numbertext">4 / 9</div>
+
+                    <!-- Atributo loading lazy para mejorar el rendimiento de la pagina al cargar las imagenes solo cuando se necesiten.
+                    - Atributo aria-label para mejorar la accesibilidad
+                    - Alt para describir la imagen en caso de que no se cargue o para usuarios con discapacidad visual, 
+                    seo y para mejorar la accesibilidad de la pagina
+                    - Atributo title  para mostrar nombre de la imagen al pasar el mouse -->
+                    <img class="item" src="./images/cayo4.webp" alt="Cayo Muerto" title="Cayo Muerto"
+                        aria-label="Cayo Muerto" loading="lazy">
+                    <div class="text">Cayo Muerto</div>
+                </div>
+
+                <div class="slides__principal fade">
+
+                    <!-- Numero de imagen la cual se muestra en el slider para dar una mejor experiencia al usuario  -->
+                    <div class="numbertext">5 / 9</div>
+
+                    <!-- Atributo loading lazy para mejorar el rendimiento de la pagina al cargar las imagenes solo cuando se necesiten.
+                    - Atributo aria-label para mejorar la accesibilidad
+                    - Alt para describir la imagen en caso de que no se cargue o para usuarios con discapacidad visual, 
+                    seo y para mejorar la accesibilidad de la pagina
+                    - Atributo title  para mostrar nombre de la imagen al pasar el mouse -->
+                    <img class="item" src="./images/riochurun2.webp" alt="Rio churun" title="Rio churun"
+                        aria-label="Rio churun" loading="lazy">
+                    <div class="text">Rio churun</div>
+                </div>
+                <div class="slides__principal fade">
+
+                    <!-- Numero de imagen la cual se muestra en el slider para dar una mejor experiencia al usuario  -->
+                    <div class="numbertext">6 / 9</div>
+
+                    <!-- Atributo loading lazy para mejorar el rendimiento de la pagina al cargar las imagenes solo cuando se necesiten.
+                    - Atributo aria-label para mejorar la accesibilidad
+                    - Alt para describir la imagen en caso de que no se cargue o para usuarios con discapacidad visual, 
+                    seo y para mejorar la accesibilidad de la pagina
+                    - Atributo title  para mostrar nombre de la imagen al pasar el mouse -->
+                    <img class="item" src="./images/27.webp" alt="kitesurf" title="kitesurf" aria-label="kitesurf"
+                        loading="lazy">
+                    <div class="text">kitesurf</div>
+                </div>
+
+                <div class="slides__principal fade">
+
+                    <!-- Numero de imagen la cual se muestra en el slider para dar una mejor experiencia al usuario  -->
+                    <div class="numbertext">7 / 9</div>
+
+                    <!-- Atributo loading lazy para mejorar el rendimiento de la pagina al cargar las imagenes solo cuando se necesiten.
+                    - Atributo aria-label para mejorar la accesibilidad
+                    - Alt para describir la imagen en caso de que no se cargue o para usuarios con discapacidad visual, 
+                    seo y para mejorar la accesibilidad de la pagina
+                    - Atributo title  para mostrar nombre de la imagen al pasar el mouse -->
+                    <img class="item" src="./images/IMG_6522.jpg" alt="Rio Churun" title="Rio Churun"
+                        aria-label="Rio Churun" loading="lazy">
+                    <div class="text">Rio Churun</div>
+                </div>
+
+                <div class="slides__principal fade">
+
+                    <!-- Numero de imagen la cual se muestra en el slider para dar una mejor experiencia al usuario  -->
+                    <div class="numbertext">8 / 9</div>
+
+                    <!-- Atributo loading lazy para mejorar el rendimiento de la pagina al cargar las imagenes solo cuando se necesiten.
+                    - Atributo aria-label para mejorar la accesibilidad
+                    - Alt para describir la imagen en caso de que no se cargue o para usuarios con discapacidad visual, 
+                    seo y para mejorar la accesibilidad de la pagina
+                    - Atributo title  para mostrar nombre de la imagen al pasar el mouse -->
+                    <img class="item" src="./images/6517.webp" alt="Los Roques" title="Los Roques"
+                        aria-label="Los Roques" loading="lazy">
+                    <div class="text">Los Roques</div>
+                </div>
+
+                <div class="slides__principal fade">
+
+                    <!-- Numero de imagen la cual se muestra en el slider para dar una mejor experiencia al usuario  -->
+                    <div class="numbertext">9 / 9</div>
+
+                    <!-- Atributo loading lazy para mejorar el rendimiento de la pagina al cargar las imagenes solo cuando se necesiten.
+                    - Atributo aria-label para mejorar la accesibilidad
+                    - Alt para describir la imagen en caso de que no se cargue o para usuarios con discapacidad visual, 
+                    seo y para mejorar la accesibilidad de la pagina
+                    - Atributo title  para mostrar nombre de la imagen al pasar el mouse -->
+                    <img class="item" src="./images/IMG_6536.webp" alt="Vista al Salto Ángel"
+                        title="Vista al Salto Ángel" aria-label="Vista al Salto Ángel" loading="lazy">
+                    <div class="text">Vista al Salto Ángel</div>
+                </div>
+
+                <!-- Atributo onclick plusSlides para mostrar la imagen siguiente o anterior al hacer click en las flechas del slider, 
+                con un mejor estilo visual a la pagina -->
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+            </div>
+
+            <!--Atributo onclick currentSlide para mostrar la imagen correspondiente al hacer click en los puntos del slider, 
+            con un mejor estilo visual a la pagina -->
+            <div class="container__dots">
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+                <span class="dot" onclick="currentSlide(5)"></span>
+                <span class="dot" onclick="currentSlide(6)"></span>
+                <span class="dot" onclick="currentSlide(7)"></span>
+                <span class="dot" onclick="currentSlide(8)"></span>
+                <span class="dot" onclick="currentSlide(9)"></span>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 
+    Pie de pagina 
+    - Enlaces de interes pagina para el usario
+    - Iconos  SVG de redes sociales
+    - Enlaces a las respectivas paginas de cada red social
+    -->
+    <footer class="footer">
+
+        <div class="footer__container">
+            <div class="footer__section">
+                <!-- Enlaces de insteres de la pagina -->
+                <span class="footer__title">Latitud 10</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="nosotros.html" class="footer__link">Nosotros</a></li>
+                    <li class="footer__item"><a href="destinos.html" class="footer__link">Destinos</a></li>
+                    <li class="footer__item"><a href="contacto.html" class="footer__link">Contacto</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer__section">
+                <span class="footer__title">Enlaces de interés</span>
+
+                <ul class="footer__list">
+                    <li class="footer__item"><a href="login.html" class="footer__link">Cuenta</a></li>
+                    <li class="footer__item"><a href="registro.html" class="footer__link">Registrate</a></li>
+                    <li class="footer__item"><a href="reservas.html" class="footer__link">Reservas</a></li>
+                </ul>
+
+            </div>
+            <!-- seccion de Iconos de redes sociales con enlaces a las respectivas paginas de cada red social -->
+
+            <div class="footer__section">
+
+                <span class="footer__title">Síguenos</span>
+
+                <ul class="footer__list--social">
+                    <li class="footer__item">
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener"
+                            aria-label="Enlace a Instagram" class="footer__link">
+                            <img src="images/InstagramLogo.svg" alt="Icono de Instagram" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://www.facebook.com/?locale=es_ES" target="_blank" rel="noopener"
+                            aria-label="Enlace a Facebook" class="footer__link">
+                            <img src="images/FacebookLogo.svg" alt="Icono de Facebook" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+                        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Enlace a Twitter"
+                            class="footer__link">
+                            <img src="images/XLogo.svg" alt="Icono de Twitter" class="footer__icon">
+                        </a>
+                    </li>
+
+                    <li class="footer__item">
+
+                        <a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="Enlace a TikTok"
+                            class="footer__link">
+                            <img src="images/TiktokLogo.svg" alt="Icono de TikTok" class="footer__icon">
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="footer__bottom">
+            <p class="footer__copyright">Copyright © 2026 Latitud 10. Todos los derechos reservados.</p>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
