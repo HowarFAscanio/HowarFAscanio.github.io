@@ -1,3 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Latitud 10</title>
+    <link rel='icon' type='image/x-icon' href='images/isotipolatitud.svg'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <link rel='stylesheet' type='text/css' href='css/main.css'>
+    <script src='js/main.js' defer></script>
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Latitud 10" />
+    <meta name="description"
+        content="Cuatro Mundos en un Solo Destino. En Latitud 10, te invitamos a navegar por la diversidad más extrema del trópico a través de nuestros cuatro pilares: El Azul de nuestras Costas, la Cumbre de nuestras Montañas, la Eternidad de la Selva y el Horizonte de los Llanos." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://metatags.io/" />
+    <meta property="og:title" content="Latitud 10" />
+    <meta property="og:description"
+        content="Cuatro Mundos en un Solo Destino. En Latitud 10, te invitamos a navegar por la diversidad más extrema del trópico a través de nuestros cuatro pilares: El Azul de nuestras Costas, la Cumbre de nuestras Montañas, la Eternidad de la Selva y el Horizonte de los Llanos." />
+    <meta property="og:image" content="https://metatags.io/images/meta-tags.png" />
+
+    <!-- X (Twitter) -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://metatags.io/" />
+    <meta property="twitter:title" content="Latitud 10" />
+    <meta property="twitter:description"
+        content="Cuatro Mundos en un Solo Destino. En Latitud 10, te invitamos a navegar por la diversidad más extrema del trópico a través de nuestros cuatro pilares: El Azul de nuestras Costas, la Cumbre de nuestras Montañas, la Eternidad de la Selva y el Horizonte de los Llanos." />
+    <meta property="twitter:image" content="https://metatags.io/images/meta-tags.png" />
+</head>
+
 <!-- 
 En este codigo HTML se muestra la estructura de la pagina de destino
 cuenta con una estructura: 
@@ -9,26 +42,18 @@ cuenta con una estructura:
 - Galeria de videos al final.
 - Pie de pagina
 -->
-<!DOCTYPE html>
-<html lang="es">
-
-<head>
-    <meta charset='utf-8'>
-    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-    <title>Latitud 10</title>
-    <link rel='icon' type='image/x-icon' href='images/isotipolatitud.svg'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <link rel='stylesheet' type='text/css' href='css/main.css'>
-    <script src='js/main.js' defer></script>
-</head>
 
 <body>
 
     <header class="header">
         <!-- Seccion del logo y header de la pagina, con el menu de navegacion y el boton de inicio de sesion -->
-        <div class="header__logo">
-            <img src="images/logo.png" alt="Latitud 10" class="header__logo-img">
-        </div>
+        <a href="index.html" class="header__logo" title="Latitud 10">
+            <picture>
+                <source srcset="images/logo.webp" type="image/webp">
+                <source srcset="images/logo.png" type="image/png">
+                <img src="images/logo.webp" alt="Latitud 10" class="header__logo-img">
+            </picture>
+        </a>
 
         <nav class="header__nav menu">
             <!-- menu hamburguesa -->
@@ -38,15 +63,16 @@ cuenta con una estructura:
             </label>
 
             <ul class="menu__list">
-                <li class="menu__item"><a class="menu__link menu__link--active" href='index.html'>INICIO</a></li>
-                <li class="menu__item"><a class="menu__link" href='nosotros.html'>NOSOTROS</a></li>
-                <li class="menu__item"><a class="menu__link" href='destinos.html'>DESTINOS</a></li>
-                <li class="menu__item"><a class="menu__link" href='reservas.html'>RESERVAS</a></li>
-                <li class="menu__item"><a class="menu__link" href='contacto.html'>CONTACTO</a></li>
+                <li class="menu__item"><a class="menu__link menu__link--active" title="Inicio"
+                        href='index.html'>INICIO</a></li>
+                <li class="menu__item"><a class="menu__link" title="Nosotros" href='nosotros.html'>NOSOTROS</a></li>
+                <li class="menu__item"><a class="menu__link" title="Destinos" href='destinos.html'>DESTINOS</a></li>
+                <li class="menu__item"><a class="menu__link" title="Reservas" href='reservas.html'>RESERVAS</a></li>
+                <li class="menu__item"><a class="menu__link" title="Contacto" href='contacto.html'>CONTACTO</a></li>
                 <li class="menu__item">
 
                     <!-- boton de llamada a la accion para iniciar sesion con un mejor estilo visual a la pagina con CSS -->
-                    <a class="menu__link menu__link--button" href="login.html">INICIAR SESIÓN</a>
+                    <a class="menu__link menu__link--button" title="Iniciar Sesión" href="login.html">INICIAR SESIÓN</a>
                 </li>
             </ul>
         </nav>
@@ -62,7 +88,7 @@ cuenta con una estructura:
                     <article class="banner__content">
                         <h1 class="banner__title">Visita Los Cayos</h1>
                         <p class="banner__description">Parque Nacional Morrocoy, archipiélagos de ensueño caribeño.</p>
-                        <a href="destinos.html#playas" class="banner__button">Ver más</a>
+                        <a href="destinos.html#playas" title="Ver más" class="banner__button">Ver más</a>
                     </article>
                 </div>
             </div>
@@ -73,10 +99,13 @@ cuenta con una estructura:
             <!-- Submenu fijo con buscador para facilitar la navegacion por la pagina -->
             <nav class="sticky-bar__nav submenu">
                 <ul class="submenu__list">
-                    <li class="menu__item"><a class="menu__link" href='index.html'>Destacados</a></li>
-                    <li class="menu__item"><a class="menu__link" href='index.html'>Preguntas</a></li>
-                    <li class="menu__item"><a class="menu__link" href='index.html'>Excursiones</a></li>
-                    <li class="menu__item"><a class="menu__link" href='index.html#galeria'>Galería</a></li>
+                    <li class="menu__item"><a class="menu__link" title="Destacados" href='index.html'>Destacados</a>
+                    </li>
+                    <li class="menu__item"><a class="menu__link" title="Preguntas" href='index.html'>Preguntas</a></li>
+                    <li class="menu__item"><a class="menu__link" title="Excursiones" href='index.html'>Excursiones</a>
+                    </li>
+                    <li class="menu__item"><a class="menu__link" title="Galería" href='index.html#galeria'>Galería</a>
+                    </li>
                 </ul>
             </nav>
 
@@ -115,7 +144,7 @@ cuenta con una estructura:
                     </div>
                     <!-- Boton de busqueda para realizar la busqueda-->
 
-                    <button class="search__button" type="submit">Buscar</button>
+                    <button class="search__button" title="Buscar" type="submit">Buscar</button>
 
                 </form>
             </div>
@@ -168,7 +197,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/cayopelon.webp" type="image/webp">
-                            <img src="images/cayopelon.jpg" alt="cayos" class="destinos__img" loading="lazy"
+                            <source srcset="images/cayopelon.jpg" type="image/jpg">
+                            <img src="images/cayopelon.webp" alt="cayos" class="destinos__img" loading="lazy"
                                 title="Cayo Sombrero" aria-label="Cayo Sombrero">
                         </picture>
                         <h3 class="destinos__titulo">Cayo Sombrero</h3>
@@ -178,7 +208,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/paria.webp" type="image/webp">
-                            <img src="images/paria.jpg" alt="Peninsula de Paria" class="destinos__img" loading="lazy"
+                            <source srcset="images/paria.jpg" type="image/jpg">
+                            <img src="images/paria.webp" alt="Peninsula de Paria" class="destinos__img" loading="lazy"
                                 title="Peninsula de Paria" aria-label="Peninsula de Paria">
                         </picture>
                         <h3 class="destinos__titulo">Península de Paria</h3>
@@ -188,7 +219,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/riocaribe.webp" type="image/webp">
-                            <img src="images/riocaribe.jpg" alt="Rio Caribe " class="destinos__img" loading="lazy"
+                            <source srcset="images/riocaribe.jpg" type="image/jpg">
+                            <img src="images/riocaribe.webp" alt="Rio Caribe " class="destinos__img" loading="lazy"
                                 title="Rio Caribe " aria-label="Rio Caribe ">
                         </picture>
                         <h3 class="destinos__titulo">Rio Caribe Paria</h3>
@@ -198,7 +230,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/archipielago.webp" type="image/webp">
-                            <img src="images/archipielago.jpg" alt="Los Roques" class="destinos__img" loading="lazy"
+                            <source srcset="images/archipielago.jpg" type="image/jpg">
+                            <img src="images/archipielago.webp" alt="Los Roques" class="destinos__img" loading="lazy"
                                 title="Los Roques" aria-label="Los Roques">
                         </picture>
                         <h3 class="destinos__titulo">Los Roques</h3>
@@ -208,7 +241,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/azul.webp" type="image/webp">
-                            <img src="images/azul.jpg" alt="Archipielago de Los Roques" class="destinos__img"
+                            <source srcset="images/azul.jpg" type="image/jpg">
+                            <img src="images/azul.webp" alt="Archipielago de Los Roques" class="destinos__img"
                                 loading="lazy" title="Archipielago de Los Roques"
                                 aria-label="Archipielago de Los Roques">
                         </picture>
@@ -261,7 +295,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/riochurun.webp" type="image/webp">
-                            <img src="images/riochurun.jpg" alt="Rio Churun" class="destinos__img" loading="lazy"
+                            <source srcset="images/riochurun.jpg" type="image/jpg">
+                            <img src="images/riochurun.webp" alt="Rio Churun" class="destinos__img" loading="lazy"
                                 title="Rio Churun" aria-label="Rio Churun">
                         </picture>
                         <h3 class="destinos__titulo">Rio Churun</h3>
@@ -271,7 +306,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/saltoelhacha.webp" type="image/webp">
-                            <img src="images/saltoelhacha.jpg" alt="Salto Hacha" class="destinos__img" loading="lazy"
+                            <source srcset="images/saltoelhacha.jpg" type="image/jpg">
+                            <img src="images/saltoelhacha.webp" alt="Salto Hacha" class="destinos__img" loading="lazy"
                                 title="Salto Hacha" aria-label="Salto Hacha">
                         </picture>
                         <h3 class="destinos__titulo">Salto Hacha</h3>
@@ -281,7 +317,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/pemon.webp" type="image/webp">
-                            <img src="images/pemon.jpg" alt="Herencia Pemona" class="destinos__img" loading="lazy"
+                            <source srcset="images/pemon.jpg" type="image/jpg">
+                            <img src="images/pemon.webp" alt="Herencia Pemona" class="destinos__img" loading="lazy"
                                 title="Herencia Pemona" aria-label="Herencia Pemona">
                         </picture>
                         <h3 class="destinos__titulo">Herencia Pemona</h3>
@@ -291,8 +328,9 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/caida.webp" type="image/webp">
-                            <img src="images/caida.jpg" alt="vista del Salto Angel" class="destinos__img" loading="lazy"
-                                title="vista del Salto Angel" aria-label="vista del Salto Angel">
+                            <source srcset="images/caida.jpg" type="image/jpg">
+                            <img src="images/caida.webp" alt="vista del Salto Angel" class="destinos__img"
+                                loading="lazy" title="vista del Salto Angel" aria-label="vista del Salto Angel">
                         </picture>
                         <h3 class="destinos__titulo">vista del Salto Angel</h3>
                     </div>
@@ -301,7 +339,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/riochurunn.webp" type="image/webp">
-                            <img src="images/riochurunn.jpg" alt="Vistas al Roraima" class="destinos__img"
+                            <source srcset="images/riochurunn.jpg" type="image/jpg">
+                            <img src="images/riochurunn.webp" alt="Vistas al Roraima" class="destinos__img"
                                 loading="lazy" title="Vistas al Roraima" aria-label="Vistas al Roraima">
                         </picture>
                         <h3 class="destinos__titulo">Vistas al Roraima</h3>
@@ -354,7 +393,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/rioverde.webp" type="image/webp">
-                            <img src="images/rioverde.jpg" alt="Rio Delta" class="destinos__img" loading="lazy"
+                            <source srcset="images/rioverde.jpg" type="image/jpg">
+                            <img src="images/rioverde.webp" alt="Rio Delta" class="destinos__img" loading="lazy"
                                 title="Rio Delta" aria-label="Rio Delta">
                         </picture>
                         <h3 class="destinos__titulo">Rio Delta</h3>
@@ -364,7 +404,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/lanchario.webp" type="image/webp">
-                            <img src="images/lanchario.jpg" alt="Atardecer en el Delta del Orinoco"
+                            <source srcset="images/lanchario.jpg" type="image/jpg">
+                            <img src="images/lanchario.webp" alt="Atardecer en el Delta del Orinoco"
                                 class="destinos__img" loading="lazy" title="Atardecer en el Delta del Orinoco"
                                 aria-label="Atardecer en el Delta del Orinoco">
                         </picture>
@@ -375,7 +416,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/tarde.webp" type="image/webp">
-                            <img src="images/tarde.jpg" alt="Rio Carrao" class="destinos__img" loading="lazy"
+                            <source srcset="images/tarde.jpg" type="image/jpg">
+                            <img src="images/tarde.webp" alt="Rio Carrao" class="destinos__img" loading="lazy"
                                 title="Rio Carrao" aria-label="Rio Carrao">
                         </picture>
                         <h3 class="destinos__titulo">Rio Carrao</h3>
@@ -385,7 +427,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/riolancha.webp" type="image/webp">
-                            <img src="images/riolancha.jpg" alt="Sabana Inundada" class="destinos__img" loading="lazy"
+                            <source srcset="images/riolancha.jpg" type="image/jpg">
+                            <img src="images/riolancha.webp" alt="Sabana Inundada" class="destinos__img" loading="lazy"
                                 title="Sabana Inundada" aria-label="Sabana Inundada">
                         </picture>
                         <h3 class="destinos__titulo">Sabana Inundada</h3>
@@ -395,7 +438,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/verderio.webp" type="image/webp">
-                            <img src="images/verderio.jpg" alt="Rio Delta" class="destinos__img" loading="lazy"
+                            <source srcset="images/verderio.jpg" type="image/jpg">
+                            <img src="images/verderio.webp" alt="Rio Delta" class="destinos__img" loading="lazy"
                                 title="Rio Delta" aria-label="Rio Delta">
                         </picture>
                         <h3 class="destinos__titulo">Rio Delta</h3>
@@ -446,7 +490,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/laollaa.webp" type="image/webp">
-                            <img src="images/laollaa.jpg" alt="pozo la olla" class="destinos__img" loading="lazy"
+                            <source srcset="images/laollaa.jpg" type="image/jpg">
+                            <img src="images/laollaa.webp" alt="pozo la olla" class="destinos__img" loading="lazy"
                                 title="Pozo La Olla" aria-label="Pozo La Olla">
                         </picture>
                         <h3 class="destinos__titulo">Pozo La Olla</h3>
@@ -456,7 +501,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/vino.webp" type="image/webp">
-                            <img src="images/vino.jpg" alt="cascada" class="destinos__img" loading="lazy"
+                            <source srcset="images/vino.jpg" type="image/jpg">
+                            <img src="images/vino.webp" alt="cascada" class="destinos__img" loading="lazy"
                                 title="Cascada del Vino" aria-label="Cascada del Vino">
                         </picture>
                         <h3 class="destinos__titulo">Cascada del Vino</h3>
@@ -466,7 +512,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/cumbre.webp" type="image/webp">
-                            <img src="images/cumbre.jpg" alt="Cumbre en el Ávila" class="destinos__img" loading="lazy"
+                            <source srcset="images/cumbre.jpg" type="image/jpg">
+                            <img src="images/cumbre.webp" alt="Cumbre en el Ávila" class="destinos__img" loading="lazy"
                                 title="Cumbre en el Ávila" aria-label="Cumbre en el Ávila">
                         </picture>
                         <h3 class="destinos__titulo">Cumbre en el Ávila</h3>
@@ -476,7 +523,8 @@ cuenta con una estructura:
                         <!-- Picture que da un codigo mas limpio para las imagenes que permite cargar en formato webp -->
                         <picture>
                             <source srcset="images/sendero.webp" type="image/webp">
-                            <img src="images/sendero.jpg" alt="Sendero" class="destinos__img" loading="lazy"
+                            <source srcset="images/sendero.jpg" type="image/jpg">
+                            <img src="images/sendero.webp" alt="Sendero" class="destinos__img" loading="lazy"
                                 title="Sendero" aria-label="Sendero">
                         </picture>
                         <h3 class="destinos__titulo">Sendero</h3>
@@ -512,13 +560,13 @@ cuenta con una estructura:
                             src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
                     </div>
                 </div>
-
             </section>
         </div>
-
+        
         <!-- Expericcias en los destinos 
         - videos con atributos para mejorar la experiencia del usuario entre CSS y JS
         -->
+        <div class="parallax parallax--video"></div>
         <!-- Efecto de linea que crece entre las secciones para separar y se vea mejor  -->
         <div class="destinos__linea"></div>
         <!-- Grid para mostrar los videos teniendo una estetica mas ordenada y limpia -->
@@ -528,7 +576,7 @@ cuenta con una estructura:
             <div class="videos__grid">
                 <div class="videos__card">
                     <video loop muted playsinline controls class="videos__video" title="Video entre playas y montañas"
-                        aria-label="Video entre playas y montañas ">
+                        aria-label="Video entre playas y montañas " poster="images/merida.jpg" preload="none">
                         <source src="videos/entreplayasmontañas.webm" type="video/webm">
                         <source src="videos/entreplayasmontañas.mp4" type="video/mp4">
                         Tu navegador no soporta la etiqueta de video.
@@ -538,7 +586,7 @@ cuenta con una estructura:
                 <!-- Etiqueta video con atributos para mejorar la experiencia del usuario entre CSS y JS -->
                 <div class="videos__card">
                     <video loop muted playsinline class="videos__video" title="parque nacional Canaima" controls
-                        aria-label="parque nacional Canaima ">
+                        aria-label="parque nacional Canaima " poster="images/cocodrilo.jpg" preload="none">
                         <source src="videos/video.webm" type="video/webm">
                         <source src="videos/video.mp4" type="video/mp4">
                         Tu navegador no soporta la etiqueta de video.
@@ -548,7 +596,7 @@ cuenta con una estructura:
                 <!-- Etiqueta video con atributos para mejorar la experiencia del usuario entre CSS y JS -->
                 <div class="videos__card">
                     <video loop muted playsinline class="videos__video" title="Video de los llanos" controls
-                        aria-label="Video de los llanos">
+                        aria-label="Video de los llanos" poster="images/llaneros.jpg" preload="none">
                         <source src="videos/llano.webm" type="video/webm">
                         <source src="videos/llano.mp4" type="video/mp4">
                         Tu navegador no soporta la etiqueta de video.
@@ -573,9 +621,12 @@ cuenta con una estructura:
                 <span class="footer__title">Latitud 10</span>
 
                 <ul class="footer__list">
-                    <li class="footer__item"><a href="nosotros.html" class="footer__link">Nosotros</a></li>
-                    <li class="footer__item"><a href="destinos.html" class="footer__link">Destinos</a></li>
-                    <li class="footer__item"><a href="contacto.html" class="footer__link">Contacto</a></li>
+                    <li class="footer__item"><a href="nosotros.html" title="Conócenos" class="footer__link">Nosotros</a>
+                    </li>
+                    <li class="footer__item"><a href="destinos.html" title="Nuestros destinos"
+                            class="footer__link">Destinos</a></li>
+                    <li class="footer__item"><a href="contacto.html" title="Contáctanos"
+                            class="footer__link">Contacto</a></li>
                 </ul>
 
             </div>
@@ -584,44 +635,46 @@ cuenta con una estructura:
                 <span class="footer__title">Enlaces de interés</span>
 
                 <ul class="footer__list">
-                    <li class="footer__item"><a href="login.html" class="footer__link">Cuenta</a></li>
-                    <li class="footer__item"><a href="registro.html" class="footer__link">Registrate</a></li>
-                    <li class="footer__item"><a href="reservas.html" class="footer__link">Reservas</a></li>
+                    <li class="footer__item"><a href="login.html" title="Iniciar sesión" class="footer__link">Cuenta</a>
+                    </li>
+                    <li class="footer__item"><a href="registro.html" title="Registrarse"
+                            class="footer__link">Registrate</a></li>
+                    <li class="footer__item"><a href="reservas.html" title="Hacer una reserva"
+                            class="footer__link">Reservas</a></li>
                 </ul>
 
             </div>
             <!-- seccion de Iconos de redes sociales con enlaces a las respectivas paginas de cada red social -->
-
             <div class="footer__section">
 
                 <span class="footer__title">Síguenos</span>
 
                 <ul class="footer__list--social">
                     <li class="footer__item">
-                        <a href="https://www.instagram.com" target="_blank" rel="noopener"
+                        <a href="https://www.instagram.com" target="_blank" rel="noreferrer" title="Instagram"
                             aria-label="Enlace a Instagram" class="footer__link">
                             <img src="images/InstagramLogo.svg" alt="Icono de Instagram" class="footer__icon">
                         </a>
                     </li>
 
                     <li class="footer__item">
-                        <a href="https://www.facebook.com/?locale=es_ES" target="_blank" rel="noopener"
-                            aria-label="Enlace a Facebook" class="footer__link">
+                        <a href="https://www.facebook.com/?locale=es_ES" target="_blank" rel="noreferrer"
+                            title="Facebook" aria-label="Enlace a Facebook" class="footer__link">
                             <img src="images/FacebookLogo.svg" alt="Icono de Facebook" class="footer__icon">
                         </a>
                     </li>
 
                     <li class="footer__item">
-                        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Enlace a Twitter"
-                            class="footer__link">
+                        <a href="https://twitter.com" target="_blank" rel="noreferrer" title="Twitter"
+                            aria-label="Enlace a Twitter" class="footer__link">
                             <img src="images/XLogo.svg" alt="Icono de Twitter" class="footer__icon">
                         </a>
                     </li>
 
                     <li class="footer__item">
 
-                        <a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="Enlace a TikTok"
-                            class="footer__link">
+                        <a href="https://www.tiktok.com" target="_blank" rel="noreferrer" title="Tiktok"
+                            aria-label="Enlace a TikTok" class="footer__link">
                             <img src="images/TiktokLogo.svg" alt="Icono de TikTok" class="footer__icon">
                         </a>
                     </li>
@@ -632,9 +685,7 @@ cuenta con una estructura:
         </div>
 
         <div class="footer__bottom">
-
             <p class="footer__copyright">Copyright © 2026 Latitud 10. Todos los derechos reservados.</p>
-
         </div>
 
     </footer>

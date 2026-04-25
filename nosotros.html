@@ -1,3 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Latitud 10</title>
+    <link rel='icon' type='image/x-icon' href='images/isotipolatitud.svg'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <link rel='stylesheet' type='text/css' href='css/main.css'>
+    <script src='js/main.js' defer></script>
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Latitud 10" />
+    <meta name="description"
+        content="Cuatro Mundos en un Solo Destino. En Latitud 10, te invitamos a navegar por la diversidad más extrema del trópico a través de nuestros cuatro pilares: El Azul de nuestras Costas, la Cumbre de nuestras Montañas, la Eternidad de la Selva y el Horizonte de los Llanos." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://metatags.io/" />
+    <meta property="og:title" content="Latitud 10" />
+    <meta property="og:description"
+        content="Cuatro Mundos en un Solo Destino. En Latitud 10, te invitamos a navegar por la diversidad más extrema del trópico a través de nuestros cuatro pilares: El Azul de nuestras Costas, la Cumbre de nuestras Montañas, la Eternidad de la Selva y el Horizonte de los Llanos." />
+    <meta property="og:image" content="https://metatags.io/images/meta-tags.png" />
+
+    <!-- X (Twitter) -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://metatags.io/" />
+    <meta property="twitter:title" content="Latitud 10" />
+    <meta property="twitter:description"
+        content="Cuatro Mundos en un Solo Destino. En Latitud 10, te invitamos a navegar por la diversidad más extrema del trópico a través de nuestros cuatro pilares: El Azul de nuestras Costas, la Cumbre de nuestras Montañas, la Eternidad de la Selva y el Horizonte de los Llanos." />
+    <meta property="twitter:image" content="https://metatags.io/images/meta-tags.png" />
+</head>
+
 <!-- 
 En este codigo HTML se muestra la estructura de la pagina de nosotros
 cuenta con una estructura: 
@@ -8,45 +41,36 @@ cuenta con una estructura:
 - Galeria de videos al final.
 - Pie de pagina
 -->
-<!DOCTYPE html>
-<html lang="es">
-
-<head>
-    <meta charset='utf-8'>
-    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-    <title>Nosotros - Latitud 10</title>
-    <link rel='icon' type='image/x-icon' href='images/isotipolatitud.svg'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <link rel='stylesheet' type='text/css' href='css/main.css'>
-    <script src='js/main.js' defer></script>
-</head>
 
 <body>
 
     <header class="header">
-        <!-- Seccion del logo y header de la pagina, con el menu de navegacion y el boton de inicio de sesion -->
-        <picture class="header__logo">
-            <img src="images/logo.png" alt="Latitud 10" class="header__logo-img">
-        </picture>
+       <!-- Seccion del logo y header de la pagina, con el menu de navegacion y el boton de inicio de sesion -->
+        <a href="index.html" class="header__logo" title="Latitud 10">
+            <picture>
+                <source srcset="images/logo.webp" type="image/webp">
+                <source srcset="images/logo.png" type="image/png">
+                <img src="images/logo.webp" alt="Latitud 10" class="header__logo-img">
+            </picture>
+        </a>
 
         <nav class="header__nav menu">
             <!-- menu hamburguesa -->
             <input type="checkbox" id="menu-toggle" class="menu__checkbox">
-
             <label for="menu-toggle" class="menu__btn">
                 <span class="menu__icon"></span>
             </label>
 
             <ul class="menu__list">
-                <li class="menu__item"><a class="menu__link menu__link--active" href='index.html'>INICIO</a></li>
-                <li class="menu__item"><a class="menu__link" href='nosotros.html'>NOSOTROS</a></li>
-                <li class="menu__item"><a class="menu__link" href='destinos.html'>DESTINOS</a></li>
-                <li class="menu__item"><a class="menu__link" href='reservas.html'>RESERVAS</a></li>
-                <li class="menu__item"><a class="menu__link" href='contacto.html'>CONTACTO</a></li>
+                <li class="menu__item"><a class="menu__link menu__link--active" title="Inicio" href='index.html'>INICIO</a></li>
+                <li class="menu__item"><a class="menu__link" title="Nosotros" href='nosotros.html'>NOSOTROS</a></li>
+                <li class="menu__item"><a class="menu__link" title="Destinos" href='destinos.html'>DESTINOS</a></li>
+                <li class="menu__item"><a class="menu__link" title="Reservas" href='reservas.html'>RESERVAS</a></li>
+                <li class="menu__item"><a class="menu__link" title="Contacto" href='contacto.html'>CONTACTO</a></li>
                 <li class="menu__item">
 
                     <!-- boton de llamada a la accion para iniciar sesion con un mejor estilo visual a la pagina con CSS -->
-                    <a class="menu__link menu__link--button" href="login.html">INICIAR SESIÓN</a>
+                    <a class="menu__link menu__link--button" title="Iniciar Sesión" href="login.html">INICIAR SESIÓN</a>
                 </li>
             </ul>
         </nav>
@@ -61,7 +85,7 @@ cuenta con una estructura:
                     <div class="banner__content">
                         <h1 class="banner__title">Visita Los Roques</h1>
                         <p class="banner__description">Descubre las maravillas naturales de Venezuela.</p>
-                        <a href="destinos.html#playas" class="banner__button">Ver más</a>
+                        <a href="destinos.html#playas" class="banner__button" title="Ver más">Ver más</a>
                     </div>
                 </div>
             </div>
@@ -199,7 +223,7 @@ cuenta con una estructura:
         </article>
 
     </main>
-    
+
     <!-- 
     Pie de pagina 
     - Enlaces de interes pagina para el usario
@@ -214,10 +238,10 @@ cuenta con una estructura:
                 <span class="footer__title">Latitud 10</span>
 
                 <ul class="footer__list">
-                    <li class="footer__item"><a href="nosotros.html" class="footer__link">Nosotros</a></li>
-                    <li class="footer__item"><a href="destinos.html" class="footer__link">Destinos</a></li>
-                    <li class="footer__item"><a href="contacto.html" class="footer__link">Contacto</a></li>
-                </ul>
+                    <li class="footer__item"><a href="nosotros.html" title="Nosotros" class="footer__link">Nosotros</a></li>
+                    <li class="footer__item"><a href="destinos.html" title="Destinos" class="footer__link">Destinos</a></li>
+                    <li class="footer__item"><a href="contacto.html" title="Contacto" class="footer__link">Contacto</a></li>
+                </ul> 
 
             </div>
 
@@ -225,44 +249,43 @@ cuenta con una estructura:
                 <span class="footer__title">Enlaces de interés</span>
 
                 <ul class="footer__list">
-                    <li class="footer__item"><a href="login.html" class="footer__link">Cuenta</a></li>
-                    <li class="footer__item"><a href="registro.html" class="footer__link">Registrate</a></li>
-                    <li class="footer__item"><a href="reservas.html" class="footer__link">Reservas</a></li>
+                    <li class="footer__item"><a href="login.html" title="Iniciar Sesión" class="footer__link">Cuenta</a></li>
+                    <li class="footer__item"><a href="registro.html" title="Registrarse" class="footer__link">Registrate</a></li>
+                    <li class="footer__item"><a href="reservas.html" title="Reservas" class="footer__link">Reservas</a></li>
                 </ul>
 
             </div>
             <!-- seccion de Iconos de redes sociales con enlaces a las respectivas paginas de cada red social -->
-
             <div class="footer__section">
 
                 <span class="footer__title">Síguenos</span>
 
                 <ul class="footer__list--social">
                     <li class="footer__item">
-                        <a href="https://www.instagram.com" target="_blank" rel="noopener"
+                        <a href="https://www.instagram.com" target="_blank" rel="noreferrer" title="Instagram"
                             aria-label="Enlace a Instagram" class="footer__link">
                             <img src="images/InstagramLogo.svg" alt="Icono de Instagram" class="footer__icon">
                         </a>
                     </li>
 
                     <li class="footer__item">
-                        <a href="https://www.facebook.com/?locale=es_ES" target="_blank" rel="noopener"
-                            aria-label="Enlace a Facebook" class="footer__link">
+                        <a href="https://www.facebook.com/?locale=es_ES" target="_blank" rel="noreferrer"
+                            title="Facebook" aria-label="Enlace a Facebook" class="footer__link">
                             <img src="images/FacebookLogo.svg" alt="Icono de Facebook" class="footer__icon">
                         </a>
                     </li>
 
                     <li class="footer__item">
-                        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Enlace a Twitter"
-                            class="footer__link">
+                        <a href="https://twitter.com" target="_blank" rel="noreferrer" title="Twitter"
+                            aria-label="Enlace a Twitter" class="footer__link">
                             <img src="images/XLogo.svg" alt="Icono de Twitter" class="footer__icon">
                         </a>
                     </li>
 
                     <li class="footer__item">
 
-                        <a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="Enlace a TikTok"
-                            class="footer__link">
+                        <a href="https://www.tiktok.com" target="_blank" rel="noreferrer" title="Tiktok"
+                            aria-label="Enlace a TikTok" class="footer__link">
                             <img src="images/TiktokLogo.svg" alt="Icono de TikTok" class="footer__icon">
                         </a>
                     </li>
@@ -273,9 +296,7 @@ cuenta con una estructura:
         </div>
 
         <div class="footer__bottom">
-
             <p class="footer__copyright">Copyright © 2026 Latitud 10. Todos los derechos reservados.</p>
-
         </div>
 
     </footer>
