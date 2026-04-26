@@ -1,3 +1,21 @@
+/* ———————————————————————————————————————————————————— *\
+  index.css
+  - Reset / Global
+  - Fuentes Tipográficas
+  - Variables (Custom Properties)
+  - Header (Componente Principal)
+  - Banner Principal - Sección Anuncio
+  - Animaciones
+  - Sección Nosotros (Grid de Imágenes/contenido/card)
+  - Sección destinos (Grid de Imágenes/contenido/card)
+  - Sección Experiencias (Grid de videos/contenido/card)
+  - Sección Reservas (formulario de reserva)
+  - Sección Contactos (formulario de contacto)
+  - Sección Login (formulario de login)
+  - Sección Registro (formulario de registro)
+  - Responsive (Mobile, Tablets y Desktop)
+  - Footer (Información de contacto y enlaces)
+\* ———————————————————————————————————————————————————— */
 * {
     margin: 0;
     padding: 0;
@@ -1633,7 +1651,7 @@ img {
 .footer__title {
     font-family: "BeVietnampro-bold", serif;
     color: var(--color-primario);
-    margin-bottom: 0 0 .9375rem 0;
+    margin: 0 0 .9375rem 0;
     font-size: 1.25rem;
 }
 
